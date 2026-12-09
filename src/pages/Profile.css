@@ -1,5 +1,5 @@
 .profile-page {
-    padding: 40px;
+    padding: 32px 0;
 }
 
 .profile-header {
@@ -17,4 +17,92 @@
     border-radius: 20px;
     cursor: pointer;
     border: 2px solid #ACC6FF;
+}
+
+.profile-page {
+    padding: 32px 0;
+}
+
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.edit-profile-button {
+    padding: 12px 24px;
+    font-size: 12px;
+    background-color: #181C2F;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    border: 2px solid #ACC6FF;
+}
+
+
+/* STATS CARD SECTION */
+.stats-card {
+    display: flex;
+    align-items: center;
+    background-color: #181C2F;
+    border: none;
+    border-radius: 16px;
+    min-height: 184px;
+    padding: 24px;
+    margin-top: 24px;
+}
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex: 2.5;
+}
+
+.profile-img {
+    width: 132px;
+    height: 132px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 50%;
+    border: 1px solid #ACC6FF;
+}
+
+.profile-details {
+    text-align: left;
+}
+
+.profile-details h2 {
+    font-size: 24px;
+    margin: 0;
+}
+
+.profile-details p {
+    font-size: 14px;
+    margin: 8px 0 20px;
+}
+
+.investigator-level {
+    background-color: #2D3455;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+.profile-stat {
+    flex: 1;
+    text-align: center;
+    border-left: 1px solid #34394B;
+    padding: 24px 12px;
+}
+
+.profile-stat h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.profile-stat p {
+    margin: 4px 0;
+    font-size: 14px;
 }

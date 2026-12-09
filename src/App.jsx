@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 import Navbar from './Components/Navbar';
-
+import './App.css';
 import Home from './pages/Home';
 import Profile from './pages/Profile';
 import EvidenceSearch from './pages/EvidenceSearch';
