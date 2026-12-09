@@ -1,0 +1,83 @@
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    padding: 0 32px;
+    background-color: #181b2b;
+    border-bottom: 1px solid #34394b;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.navbar-logo {
+    color: white;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navbar-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.navbar-links a:hover {
+    color: #a9c5ff;
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.search-icon {
+    color: #a9c5ff;
+    font-size: 30px;
+    text-decoration: none;
+}
+
+.notification-icon {
+    position: relative;
+    border: none;
+    background: none;
+    color: #a9c5ff;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -7px;
+    background-color: red;
+    color: white;
+    border-radius: 50%;
+    width: 15px;
+    height: 15px;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: #a9c5ff;
+    color: #181b2b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-weight: bold;
+}

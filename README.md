@@ -38,7 +38,7 @@ For each Milestone #2-4, you should use all 4 icons.
 
 For this milestone you will have created a wireframe prototype in Figma.   
 Post your link here, so you have easy access to it.
-- Figma Link
+- [Figma Link](https://www.figma.com/design/R3vacqAw9Xepyn4dJrxbKD/Dawson_Shaina_Milestone1?node-id=2001-22&t=0f3Jsvimc9AkfnEA-1)
 
 
 <br>
