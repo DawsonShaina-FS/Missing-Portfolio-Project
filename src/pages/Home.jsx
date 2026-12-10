@@ -1,14 +1,165 @@
 
+import { Link } from 'react-router-dom';
+import Card from '../Components/Card';
+import Button from '../Components/Button';
+
 function Home() {
     return (
-        <section>
-            <h1>EVERY CLUE HAS A <span>STORY.</span></h1>
-            <p>Explore fictional cases. Examine Evidence. Uncover the truth.</p>
+        <main className="home-page">
 
 
-        </section>
+
+            <section className="hero">
+                <section className="container hero-content">
+
+                    <span className="hero-tag">
+                        Interactive Investigation Platform
+                    </span>
+
+                    <h1>
+                        EVERY CLUE <br />
+                        HAS A <span>STORY.</span>
+                    </h1>
+
+                    <p>
+                        Explore fictional cases. Examine evidence.
+                        Uncover the truth.
+                    </p>
+
+                    <Link to="/cases" className="explore-cases-button">
+                        Explore Cases
+                    </Link>
+
+                </section>
+            </section>
+
+            <section className="container home-content">
 
 
+
+                <section className="featured-investigations">
+
+                    <header className="section-header">
+                        <h2>Featured Investigations</h2>
+                        <Link to="/cases">View All →</Link>
+                    </header>
+
+                    <section className="featured-grid">
+
+                        <Card className="featured-card">
+                            <span className="case-status">Unsolved</span>
+                            <h3>The Disappearance</h3>
+                            <p>Missing Person Case #0145</p>
+                            <Link to="/case-details">View Case →</Link>
+                        </Card>
+
+                        <Card className="featured-card">
+                            <span className="case-status">Classified</span>
+                            <h3>The Last Call</h3>
+                            <p>Unexplained Death Case #4381</p>
+                        </Card>
+
+                        <Card className="featured-card">
+                            <span className="case-status">New</span>
+                            <h3>The Silent Witness</h3>
+                            <p>Double Homicide Case #2377</p>
+                        </Card>
+
+                    </section>
+
+                </section>
+
+
+
+                <section className="community-banner">
+
+                    <section className="community-content">
+
+                        <h2>Become a Part of the Investigation</h2>
+                        <p>Search. Investigate. Share Your Theory.</p>
+
+                        <Button className="join-community-button">
+                            Join The Community →
+                        </Button>
+
+                    </section>
+
+                    <section className="community-stats">
+
+                        <section className="community-stat">
+                            <h3>125+</h3>
+                            <p>Active Cases</p>
+                        </section>
+
+                        <section className="community-stat">
+                            <h3>44k+</h3>
+                            <p>Investigators</p>
+                        </section>
+
+                    </section>
+
+                </section>
+
+
+
+                <section className="home-bottom">
+
+                    <section className="recently-added">
+
+                        <header className="section-header">
+                            <h2>Recently Added</h2>
+                            <Link to="/cases">View All →</Link>
+                        </header>
+
+                        <div className="recent-cases">
+
+                            <div className="recent-case">
+                                <h3>The Missing Barista</h3>
+                                <p>Case #8321 | Unsolved</p>
+                                <span>2h ago</span>
+                            </div>
+
+                            <div className="recent-case">
+                                <h3>The Mystery at Cedarwood</h3>
+                                <p>Case #8483 | Unsolved</p>
+                                <span>3h ago</span>
+                            </div>
+
+                            <div className="recent-case">
+                                <h3>The Ruthless Fire</h3>
+                                <p>Case #3492 | Unsolved</p>
+                                <span>4h ago</span>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+
+                    <section className="quick-links">
+
+                        <h2>Quick Links</h2>
+
+                        <section className="quick-links-grid">
+
+                            <Link to="/about" className="quick-link">
+                                Help / FAQs
+                            </Link>
+
+                            <Link to="/profile" className="quick-link">
+                                Settings
+                            </Link>
+
+                        </section>
+
+                    </section>
+
+                </section>
+
+            </section>
+
+        </main>
     );
 }
 

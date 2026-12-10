@@ -38,38 +38,50 @@ For each Milestone #2-4, you should use all 4 icons.
 
 For this milestone you will have created a wireframe prototype in Figma.   
 Post your link here, so you have easy access to it.
-- [Figma Link](https://www.figma.com/design/R3vacqAw9Xepyn4dJrxbKD/Dawson_Shaina_Milestone1?node-id=2001-22&t=0f3Jsvimc9AkfnEA-1)
+- [Figma Link](https://www.figma.com/proto/R3vacqAw9Xepyn4dJrxbKD/Dawson_Shaina_Milestone1?node-id=2016-2884&p=f&t=sFKk4hvaNJxp6mtK-0&scaling=scale-down&content-scaling=fixed&page-id=2001%3A22)
 
 
 <br>
 
 ### Milestone 2
-⚙️ Overview - Write overview here.
+⚙️ Overview - During this milestone, I focused on developing the foundation of Missing. I transitioned my Figma prototype into a working react application, created reusable components, and implemented react routing to allow users to navigate between the various pages. I also made several iterations to my original prototype to simplify the layout and improve the overall user experience. 
 <br>
-🌵 Challenges - Write challenges here.
+🌵 Challenges - One of my biggest challenges was determining which features were necessary and which were making the project more complicated than it needed to be. As I began developing the application, I realized that some aspects of my original design needed to be reconsidered. This involved adding and removing pages and rethinking the clickpath of the user. I removed the search field from the evidence locker since users can already search for investigations on the Cases page. I also had to troubleshoot routing issues and determine how to effectively use reusable components throughout the application. 
 <br>
-🏆 Accomplishments - Write Accomplishments here.
+🏆 Accomplishments - I successfully created seven pages: Home, Cases, Case Details, Investigation Board, Evidence Locker, Profile and About. I implemented React Routing, created reusable button and card components, and developed a consistent navigation bar and footer. I also simplified the profile page while retaining basic account settings and organized the application to prepare for data intergration.
 <br>
-🔮 Next Steps - Write your next steps here.
+🔮 Next Steps - I plan to focus on implementing functionality. This includes intergrating an external API, setting up the Node and express backend, and using LocalStorage to persist user information, saved investigations, and investigation history. I also plan to use react flow for the interactive investigation board, case searching and filtering, dynamic case details, and evidence pop up windows. If time permits I'd love to also explore the option of ai intergration specifically for analyzing user submitted theories. 
 
 <br>
 
 Please discuss the following:  
-#### Page #1   
-- Dashboard  
-- This is the main page where users can see featured cases, recent investigations, and navigate through the website. 
+#### Page #1
+- Home
+- This is the main page where users can view featured cases, recently added investigations, and navigate throughout the website.
 
-#### Page #2   
-- Investigator Profile / Settings
-- This page lets users view and update their profile information and account settings. 
+#### Page #2
+- Profile / Settings
+- This page allows users to view and update their profile information and account settings, access saved investigations, and review their investigation history.
 
-#### Page #3   
-- Evidence Search 
-- This page lets users search and filter through the evidence locker. 
-
-#### Page #4   
+#### Page #3
 - Case Details
-- This page shows all the important information about the case, including details, evidence, and timelines.
+- This page provides an overview of a fictional case, where users can begin an investigation, save the case, or access the Evidence Locker.
+
+#### Page #4
+- Investigation Board
+- This page allows users to review the case timeline, examine and connect evidence, and develop and submit their own theories.
+
+#### Page #5
+- Evidence Locker
+- This page allows users to examine and filter evidence associated with a selected investigation.
+
+#### Page #6
+- Cases
+- This page displays all available cases that users can investigate. It also includes search and filtering options to help users find specific investigations.
+
+#### Page #7
+- About
+- This page provides information about MISSING, explains how the application works, and includes a Help / FAQs section.
 
 #### Remember that creating a project board, issues, and milestones is 50% of your grade!     
 If you are having trouble, contact your instructor ASAP, you might need to be part of the ePortoflio group to have better access.
