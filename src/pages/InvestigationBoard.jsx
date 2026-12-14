@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
 import {
@@ -45,12 +45,24 @@ const initialNodes = [
 
 const initialEdges = [];
 
+function getSavedData(key, defaultValue) {
+    try {
+        const savedData = localStorage.getItem(key);
+
+        return savedData
+            ? JSON.parse(savedData)
+            : defaultValue;
+    } catch {
+        return defaultValue;
+    }
+}
+
 function InvestigationBoard() {
     const [nodes, , onNodesChange] =
-        useNodesState(initialNodes);
+        useNodesState(getSavedData('missing-nodes', initialNodes));
 
     const [edges, setEdges, onEdgesChange] =
-        useEdgesState(initialEdges);
+        useEdgesState(getSavedData('missing-edges', initialEdges));
 
     const onConnect = useCallback(
         (connection) => {
@@ -60,17 +72,34 @@ function InvestigationBoard() {
         },
         [setEdges]
     );
+
+    useEffect(() => {
+        localStorage.setItem(
+            'missing-nodes',
+            JSON.stringify(nodes)
+        );
+
+        localStorage.setItem(
+            'missing-edges',
+            JSON.stringify(edges)
+        );
+    }, [nodes, edges]);
+
+    function clearConnections() {
+        setEdges([]);
+    }
+
     return (
         <main className="container investigation-board-page">
 
-            <nav className="crumb" >
+            <nav className="crumb">
                 <Link to="/case-details">← The Disappearance</Link>
                 <span> / Investigation Board</span>
             </nav>
 
             <header className="investigation-header">
                 <h1>Investigation Board</h1>
-                <p>cnnect the evidence..</p>
+                <p>Connect the evidence and develop your theory.</p>
             </header>
 
             <section className="investigation-layout" aria-label="Investigation">
@@ -113,7 +142,17 @@ function InvestigationBoard() {
                 <section className="investigation-workspace" aria-label="Investigation workspace">
 
                     <section className="evidence-board">
-                        <h2>Evidence Board</h2>
+
+                        <header className="evidence-board-header">
+                            <h2>Evidence Board</h2>
+
+                            <Button
+                                className="clear-connections-button"
+                                onClick={clearConnections}
+                            >
+                                Clear Connections
+                            </Button>
+                        </header>
 
                         <div className="flow-board">
                             <ReactFlow
@@ -128,6 +167,7 @@ function InvestigationBoard() {
                                 <Controls />
                             </ReactFlow>
                         </div>
+
                     </section>
 
                     <Card className="your-theory">
