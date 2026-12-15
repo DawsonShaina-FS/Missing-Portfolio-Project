@@ -222,3 +222,46 @@
   background-color: #ACC6FF;
   color: #181C2F;
 }
+
+.saved-theory {
+  margin-top: 24px;
+  padding: 24px;
+  background-color: #181C2F;
+  border: 1px solid #ACC6FF;
+  border-radius: 12px;
+  color: white;
+}
+
+.theory-date {
+  font-size: 12px;
+  color: #B0B8CC;
+}
+
+.saved-theory-text {
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.theory-result {
+  font-size: 18px;
+  margin-top: 20px;
+}
+
+.theory-result.correct {
+  color: #81D9A0;
+}
+
+.theory-result.close {
+  color: #F5CB72;
+}
+
+.theory-result.incorrect {
+  color: #FF8585;
+}
+
+.theory-message {
+  color: #ACC6FF;
+  font-size: 14px;
+  margin-top: 12px;
+}
