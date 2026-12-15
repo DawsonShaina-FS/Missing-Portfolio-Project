@@ -92,37 +92,41 @@ If you are having trouble, contact your instructor ASAP, you might need to be pa
 <br>
 
 ### Milestone 3
-⚙️ Overview - Write overview here.
+⚙️ Overview - For this milestone, my primary focus was transitioning Missing from a basic prototype into a fully functional application. I focused on functionality behind the exsisting pages, including searching and filtering investigations, reviewing evidence, saving investigations, connecting clues, and what happens when a user submits a theory. Upon developing these pages I was forced to expand my initial idea to accommodate for all the features I wanted within this application. I used two external libraries, connected an external API, and implemented Local Storage to retain user information and investigation progress. 
 <br>
-🌵 Challenges - Write challenges here.
+🌵 Challenges - One of the biggest challenges was trying to figure out how to mae the application dynamic without creating mulltiple files that serve the same purpose. Initially The Dissappearence was the only investigation users could interact with, so i had to restructure my data, create array's, and ultimately implement dynamic routing so that each investigation could display its own case information, evidence, and investigation board so the information is not repetitive case by case. Another challenge was understanding how to manage state with react flow, and how to handle the connections between the various nodes. 
 <br>
-🏆 Accomplishments - Write Accomplishments here.
+🏆 Accomplishments - This week came with so many wins and accomplishments. I successfully expanded the application, implemented the search, filtering, dynamic routing, explandable evidence details, interactive investigation boards, and case specific theory evaluations. Users are now able to submit theories and receive feedback informing them wether their theory is correct or not. I also continued to iterate on my original prototype as the functionality of the application developed. 
 <br>
-🔮 Next Steps - Write your next steps here.
+🔮 Next Steps - I plan to focus on styling for Milestone 4. I also want to hone in on refining the user experience a little more with small tweaks. I want to focus on responsive design, typography, spacing, color consistency, and making this application visually cohesive with my prototype design. 
 
 <br>
 
 Please discuss the following:
 #### API    
-- Link to the API that is used in your code    
-- Reason you chose the API    
-- Where in your code did you use it?    
+- [Link to the API that is used in your code](https://randomuser.me/?utm_source=chatgpt.com)    
+- I chose the random user API because it allows me to retrieve randomly generated user information, including names and profile images without having to manually create individual profiles for every investigation   
+- I used this API in CaseDetails.jsx. I used Fetch API and React's useEffect hook to obtain JSON data that contained three random profiles for each investigation. Each of the case ID's are used as part of the API seed, so each investigation will show it's own consistent set of potential witnesses. I also implemented loading and error stated to handle the API's recponse. 
 
 #### 1st Library
-- Link to the library    
-- Link to library tutorial that you made already.    
-- Reason you chose this library.    
-- Where in your code is it used?    
+- [Link to the library  ](https://reactflow.dev/?utm_source=chatgpt.com)  
+- [Link to library tutorial that you made already.](https://github.com/DawsonShaina-FS/missing-library-tutorial/tree/dev?utm_source=chatgpt.com)    
+- I chose Flow because I wanted to allow users to have an interactive workspace where they could visually organize evidence and establish connections between clues. 
+- I used React Flow in InvestigationBoard.jsx. I used it to generate draggable evidence nodes, draw connections, and provide zoom and navigation controls within the inestigation board. I also created a button that would allow users to clear the investigation board, and I used local storage to save the node positions and connections separately for each investigation  
 
 #### 2nd Library    
-- Link to the library    
-- Reason you chose this library.    
-- Where in your code is it used?    
+- [Link to the library ](https://www.fusejs.io/?utm_source=chatgpt.com)   
+- I chose Fuse.js because searching and locating information are important aspects of the user experience within Missing. I wanted users to be able to search for investigations without having to enter exact case titles or spellings. Fuse.js provides fuzzy search functionality which allows for a more flexible user friendly search experience.    
+- I used Fuse.js in Cases.jsx and EvidenceSearch.jsx on the cases page, i used it to allow user to search for investigations. On the EvidenceSearch page I used it to filter evidence based on the selected category. 
 
 #### Persistent Data    
-- Discuss if you have used MongoDB or Local Storage.    
-- How was it used in your code?    
-- Where in your code is it used?    
+- Local Storage   
+- I chose to use Local Storage rather than MongoDB because the application currently operates on the client side and doesn't require backend to retain user information or investigation progress. Local storage allows for refreshing of the page and navigation between pages without losing saved investigations, profile information, evidence connections, or submitted theories. I also used case specific local storage keys to make sure that each investigation maintains its own progress.   
+- InvestigationBoard.jsx - Local Storage is used to retain evidence node positions, connections between evidence, and the most recently submitted theory and it's evaluation for each investigation. It's also used to record investigation history and track completed investigations when a user gets a theory correct. 
+
+CaseDetails.jsx - Local Storage is used to save and remove investigations. Saves case IDs are store in ana rray letting users save multiple investigations rather than being limited to only saving one. 
+
+Profile.jsx - Local Storage is used to obtain and show investigations, remove previously saved investigations, and save changes made to the user's display name and email address. 
 
 
 
