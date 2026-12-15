@@ -1,13 +1,9 @@
-
 import { Link } from 'react-router-dom';
 import Card from '../Components/Card';
-import Button from '../Components/Button';
 
 function Home() {
     return (
         <main className="home-page">
-
-
 
             <section className="hero">
                 <section className="container hero-content">
@@ -35,8 +31,6 @@ function Home() {
 
             <section className="container home-content">
 
-
-
                 <section className="featured-investigations">
 
                     <header className="section-header">
@@ -50,26 +44,35 @@ function Home() {
                             <span className="case-status">Unsolved</span>
                             <h3>The Disappearance</h3>
                             <p>Missing Person Case #0145</p>
-                            <Link to="/case-details">View Case →</Link>
+
+                            <Link to="/case-details/0145">
+                                View Case →
+                            </Link>
                         </Card>
 
                         <Card className="featured-card">
                             <span className="case-status">Classified</span>
                             <h3>The Last Call</h3>
                             <p>Unexplained Death Case #4381</p>
+
+                            <Link to="/case-details/4381">
+                                View Case →
+                            </Link>
                         </Card>
 
                         <Card className="featured-card">
                             <span className="case-status">New</span>
                             <h3>The Silent Witness</h3>
                             <p>Double Homicide Case #2377</p>
+
+                            <Link to="/case-details/2377">
+                                View Case →
+                            </Link>
                         </Card>
 
                     </section>
 
                 </section>
-
-
 
                 <section className="community-banner">
 
@@ -78,9 +81,12 @@ function Home() {
                         <h2>Become a Part of the Investigation</h2>
                         <p>Search. Investigate. Share Your Theory.</p>
 
-                        <Button className="join-community-button">
+                        <Link
+                            to="/profile"
+                            className="join-community-button"
+                        >
                             Join The Community →
-                        </Button>
+                        </Link>
 
                     </section>
 
@@ -100,8 +106,6 @@ function Home() {
 
                 </section>
 
-
-
                 <section className="home-bottom">
 
                     <section className="recently-added">
@@ -113,29 +117,36 @@ function Home() {
 
                         <div className="recent-cases">
 
-                            <div className="recent-case">
+                            <Link
+                                to="/case-details/8321"
+                                className="recent-case"
+                            >
                                 <h3>The Missing Barista</h3>
                                 <p>Case #8321 | Unsolved</p>
                                 <span>2h ago</span>
-                            </div>
+                            </Link>
 
-                            <div className="recent-case">
+                            <Link
+                                to="/case-details/8483"
+                                className="recent-case"
+                            >
                                 <h3>The Mystery at Cedarwood</h3>
                                 <p>Case #8483 | Unsolved</p>
                                 <span>3h ago</span>
-                            </div>
+                            </Link>
 
-                            <div className="recent-case">
+                            <Link
+                                to="/case-details/3492"
+                                className="recent-case"
+                            >
                                 <h3>The Ruthless Fire</h3>
                                 <p>Case #3492 | Unsolved</p>
                                 <span>4h ago</span>
-                            </div>
+                            </Link>
 
                         </div>
 
                     </section>
-
-
 
                     <section className="quick-links">
 

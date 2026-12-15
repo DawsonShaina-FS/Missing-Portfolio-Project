@@ -1,7 +1,8 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 import Navbar from './Components/Navbar';
-import './App.css';
+import Footer from './Components/Footer';
+
 import Home from './pages/Home';
 import Profile from './pages/Profile';
 import EvidenceSearch from './pages/EvidenceSearch';
@@ -10,7 +11,7 @@ import About from './pages/About';
 import Cases from './pages/Cases';
 import InvestigationBoard from './pages/InvestigationBoard';
 
-import Footer from './Components/Footer';
+import './App.css';
 
 function App() {
   return (
@@ -22,12 +23,18 @@ function App() {
         <Route path="/cases" element={<Cases />} />
         <Route path="/about" element={<About />} />
         <Route path="/profile" element={<Profile />} />
-        <Route path="/evidence" element={<EvidenceSearch />} />
-        <Route path="/case-details" element={<CaseDetails />} />
-        <Route path="/investigation-board" element={<InvestigationBoard />} />
-      </Routes>
-      <Footer />
 
+        <Route path="/case-details" element={<CaseDetails />} />
+        <Route path="/case-details/:id" element={<CaseDetails />} />
+
+        <Route path="/evidence" element={<EvidenceSearch />} />
+        <Route path="/evidence/:id" element={<EvidenceSearch />} />
+
+        <Route path="/investigation-board" element={<InvestigationBoard />} />
+        <Route path="/investigation-board/:id" element={<InvestigationBoard />} />
+      </Routes>
+
+      <Footer />
     </BrowserRouter>
   );
 }

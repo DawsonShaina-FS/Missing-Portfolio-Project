@@ -1,8 +1,50 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import Fuse from 'fuse.js';
+
 import Card from '../Components/Card';
 import Button from '../Components/Button';
+import cases from '../data/cases';
+
+const categories = [
+    'All Cases',
+    'Missing Persons',
+    'Unexplained Deaths',
+    'Homicides',
+    'Mysteries'
+];
+
+const fuse = new Fuse(cases, {
+    keys: ['title', 'type', 'id', 'status', 'person', 'location'],
+    threshold: 0.3
+});
 
 function Cases() {
+
+    const [search, setSearch] = useState('');
+
+    const [selectedCategory, setSelectedCategory] =
+        useState('All Cases');
+
+    let filteredCases = cases;
+
+    if (search.trim() !== '') {
+        filteredCases = fuse.search(search.trim()).map(
+            (result) => result.item
+        );
+    }
+
+    if (selectedCategory !== 'All Cases') {
+        filteredCases = filteredCases.filter(
+            (item) => item.category === selectedCategory
+        );
+    }
+
+    function clearFilters() {
+        setSearch('');
+        setSelectedCategory('All Cases');
+    }
+
     return (
         <main className="container cases-page">
 
@@ -22,86 +64,83 @@ function Cases() {
                     type="search"
                     className="search-input"
                     placeholder="Search investigations..."
+                    aria-label="Search investigations"
+                    value={search}
+                    onChange={(event) =>
+                        setSearch(event.target.value)
+                    }
                 />
             </section>
 
             <section className="case-filters">
-                <Button>All Cases</Button>
-                <Button>Missing Persons</Button>
-                <Button>Unexplained Deaths</Button>
-                <Button>Homicides</Button>
-                <Button>Mysteries</Button>
+
+                {categories.map((category) => (
+                    <Button
+                        key={category}
+                        className={
+                            selectedCategory === category
+                                ? 'case-filter active'
+                                : 'case-filter'
+                        }
+                        onClick={() =>
+                            setSelectedCategory(category)
+                        }
+                    >
+                        {category}
+                    </Button>
+                ))}
+
             </section>
+
+            <p className="case-results">
+                Showing {filteredCases.length} of {cases.length} cases
+            </p>
 
             <section className="cases-grid">
 
-                <Card className="case-card">
-                    <span className="case-status">Unsolved</span>
-                    <h2>The Disappearance</h2>
-                    <p>Missing Person</p>
-                    <p>Case #0145</p>
+                {filteredCases.map((item) => (
+                    <Card
+                        key={item.id}
+                        className="case-card"
+                    >
+                        <span className="case-status">
+                            {item.status}
+                        </span>
 
-                    <Link to="/case-details" className="view-case-button">
-                        View Case →
-                    </Link>
-                </Card>
+                        <h2>{item.title}</h2>
 
-                <Card className="case-card">
-                    <span className="case-status">Classified</span>
-                    <h2>The Last Call</h2>
-                    <p>Unexplained Death</p>
-                    <p>Case #4381</p>
+                        <p>{item.type}</p>
 
-                    <button className="view-case-button" disabled>
-                        View Case →
-                    </button>
-                </Card>
+                        <p>Case #{item.id}</p>
 
-                <Card className="case-card">
-                    <span className="case-status">New</span>
-                    <h2>The Silent Witness</h2>
-                    <p>Double Homicide</p>
-                    <p>Case #2377</p>
+                        <Link
+                            to={`/case-details/${item.id}`}
+                            className="view-case-button"
+                        >
+                            View Case →
+                        </Link>
 
-                    <button className="view-case-button" disabled>
-                        View Case →
-                    </button>
-                </Card>
-
-                <Card className="case-card">
-                    <span className="case-status">Unsolved</span>
-                    <h2>The Missing Barista</h2>
-                    <p>Missing Person</p>
-                    <p>Case #8321</p>
-
-                    <button className="view-case-button" disabled>
-                        View Case →
-                    </button>
-                </Card>
-
-                <Card className="case-card">
-                    <span className="case-status">Unsolved</span>
-                    <h2>The Mystery at Cedarwood</h2>
-                    <p>Mystery</p>
-                    <p>Case #8483</p>
-
-                    <button className="view-case-button" disabled>
-                        View Case →
-                    </button>
-                </Card>
-
-                <Card className="case-card">
-                    <span className="case-status">Unsolved</span>
-                    <h2>The Ruthless Fire</h2>
-                    <p>Mystery</p>
-                    <p>Case #3492</p>
-
-                    <button className="view-case-button" disabled>
-                        View Case →
-                    </button>
-                </Card>
+                    </Card>
+                ))}
 
             </section>
+
+            {filteredCases.length === 0 && (
+                <section className="no-cases">
+
+                    <h2>No cases found</h2>
+
+                    <p>
+                        Try a different search or select another
+                        case category.
+                    </p>
+
+                    <Button onClick={clearFilters}>
+                        Clear Filters
+                    </Button>
+
+                </section>
+            )}
 
         </main>
     );
