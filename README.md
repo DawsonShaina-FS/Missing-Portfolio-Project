@@ -174,7 +174,7 @@ I also wanted to ensure that users weren't limited to accessing the application 
 
 #### Link To Overview Video
 [Overview Video - Coming Soon]
-
+https://fullsailedu-my.sharepoint.com/:v:/g/personal/sldawson_student_fullsail_edu/IQAoO_b1RNquQZCTm9jbZk-CAUbkjtTT5a3eCZFENVFUkEQ?e=H1Ukkw
 <br>
 <br>
 <hr/>
