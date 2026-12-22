@@ -1,0 +1,550 @@
+/* CASE DETAILS PAGE */
+
+.case-details-page {
+    padding-top: 32px;
+    padding-bottom: 40px;
+}
+
+/* BREADCRUMB NAVIGATION */
+
+.case-details-page .breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 36px;
+    font-size: 14px;
+}
+
+.case-details-page .breadcrumb a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.case-details-page .breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+/* MAIN CASE OVERVIEW */
+
+.case-overview {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: start;
+    gap: 40px;
+}
+
+.case-overview-content {
+    min-width: 0;
+}
+
+/* CASE IMAGE */
+
+.case-image-container {
+    width: 100%;
+    aspect-ratio: 1.17 / 1;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.case-main-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* CASE HEADER */
+
+.case-details-page .case-header {
+    margin-bottom: 26px;
+}
+
+.case-details-page .case-category {
+    display: inline-block;
+    background-color: #55282B;
+    color: #FF8585;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.case-details-page .case-header h1 {
+    font-size: clamp(26px, 3vw, 40px);
+    font-weight: 600;
+    line-height: 1.2;
+    text-transform: uppercase;
+    margin: 18px 0 16px;
+}
+
+.case-details-page .case-header h1 span {
+    color: var(--primary);
+}
+
+/* CASE BADGES */
+
+.case-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.case-details-page .case-number,
+.case-details-page .case-status {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.case-details-page .case-number {
+    background-color: #25293A;
+    color: white;
+}
+
+.case-details-page .case-status {
+    background-color: #F47C80;
+    color: #111216;
+    text-transform: uppercase;
+}
+
+.case-details-page .case-status.classified {
+    background-color: #A78BFA;
+}
+
+.case-details-page .case-status.new {
+    background-color: #ACC6FF;
+}
+
+/* CASE DESCRIPTION */
+
+.case-details-page .case-description {
+    margin-bottom: 30px;
+}
+
+.case-details-page .case-description p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-primary);
+    margin: 0 0 16px;
+}
+
+.case-details-page .case-question {
+    font-weight: 500;
+}
+
+/* CASE INFORMATION */
+
+.case-details-page .case-information {
+    border-top: 1px solid var(--primary);
+    padding-top: 26px;
+    margin-top: 28px;
+}
+
+.case-info-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1.2fr 0.7fr;
+    gap: 20px;
+}
+
+.case-info-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.case-info-icon {
+    width: 28px;
+    height: 28px;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+.case-info-card h3 {
+    font-size: 13px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.case-info-card p {
+    font-size: 13px;
+    margin: 2px 0 0;
+}
+
+/* CASE ACTIONS */
+
+.case-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 40px;
+}
+
+.begin-investigation-button,
+.save-case-button,
+.evidence-locker-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 40px;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s,
+        transform 0.2s;
+}
+
+.begin-investigation-button {
+    background-color: var(--primary);
+    color: #111216;
+    border: 1px solid var(--primary);
+}
+
+.begin-investigation-button span {
+    font-size: 22px;
+    line-height: 1;
+}
+
+.save-case-button,
+.evidence-locker-button {
+    background-color: var(--surface);
+    color: white;
+    border: 1px solid var(--primary);
+}
+
+.begin-investigation-button:hover {
+    background-color: #D0DFFF;
+    transform: translateY(-2px);
+}
+
+.save-case-button:hover,
+.evidence-locker-button:hover {
+    background-color: var(--primary);
+    color: #111216;
+}
+
+/* POTENTIAL WITNESSES */
+
+.case-witnesses {
+    margin-top: 48px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+}
+
+.case-witnesses h2 {
+    font-size: 18px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 10px;
+}
+
+.case-witnesses>p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin: 8px 0;
+}
+
+.case-witnesses .witness-disclaimer {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.case-witnesses .witness-error {
+    color: var(--danger);
+}
+
+.witness-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.witness-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: border-color 0.2s;
+}
+
+.witness-card:hover {
+    border-color: var(--primary);
+}
+
+.witness-card img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+    flex-shrink: 0;
+}
+
+.witness-details h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 6px;
+}
+
+.witness-details p {
+    color: var(--primary);
+    font-size: 12px;
+    margin: 0;
+}
+
+/* RESPONSIVE STYLING */
+
+@media (max-width: 1100px) {
+
+    .case-overview {
+        gap: 28px;
+    }
+
+    .case-info-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .witness-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+
+    .case-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .case-image-container {
+        aspect-ratio: 1.3 / 1;
+    }
+
+    .case-details-page .case-header h1 {
+        font-size: 32px;
+    }
+
+    .case-info-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .case-actions {
+        justify-content: flex-start;
+        margin-top: 28px;
+    }
+
+    .witness-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .case-info-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .case-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .case-details-page .case-header h1 {
+        font-size: 26px;
+    }
+}
+
+/* INTERACTIVE WITNESS PROFILES */
+
+.view-witness-button {
+    display: inline-block;
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    padding: 0;
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.view-witness-button:hover {
+    text-decoration: underline;
+}
+
+/* WITNESS PROFILE MODAL */
+
+.witness-modal {
+    width: calc(100% - 32px);
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 32px;
+    background-color: #111216;
+    color: white;
+    border: 1px solid var(--primary);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.witness-modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+.witness-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.witness-modal-header h2 {
+    color: var(--primary);
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.close-witness-button {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.witness-modal-profile {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 0;
+}
+
+.witness-modal-profile img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+}
+
+.witness-modal-profile h2 {
+    font-size: 24px;
+    margin: 0 0 8px;
+}
+
+.witness-modal-profile p {
+    font-size: 13px;
+    margin: 4px 0;
+    color: var(--text-secondary);
+}
+
+.witness-modal-profile .witness-role {
+    color: var(--primary);
+}
+
+.witness-modal-information {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+}
+
+.witness-modal-information h3 {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 400;
+    margin: 0 0 6px;
+}
+
+.witness-modal-information p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.witness-statement,
+.witness-investigator-notes {
+    padding: 20px;
+    margin: 16px 0;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.witness-statement h3,
+.witness-investigator-notes h3 {
+    color: var(--primary);
+    font-size: 14px;
+    margin: 0 0 12px;
+}
+
+.witness-statement p,
+.witness-investigator-notes p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.witness-modal .witness-disclaimer {
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.return-investigation-button {
+    width: 100%;
+    padding: 12px 20px;
+    margin-top: 16px;
+    background-color: var(--primary);
+    color: #111216;
+    border: none;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.return-investigation-button:hover {
+    background-color: #D0DFFF;
+}
+
+@media (max-width: 480px) {
+    .witness-modal {
+        padding: 20px;
+    }
+
+    .witness-modal-profile {
+        gap: 16px;
+    }
+
+    .witness-modal-profile img {
+        width: 72px;
+        height: 72px;
+    }
+
+    .witness-modal-profile h2 {
+        font-size: 20px;
+    }
+}

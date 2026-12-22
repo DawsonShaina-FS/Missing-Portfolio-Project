@@ -3,7 +3,29 @@ import { Link, useParams } from 'react-router-dom';
 
 import Button from '../Components/Button';
 import Card from '../Components/Card';
-import cases from '../data/cases';
+import cases from '../Data/Cases';
+import witnessStatements from '../Data/Witnesses';
+
+import WitnessProfile from '../Components/WitnessProfile';
+
+import Disappearance from '../assets/DisappearanceViewCasePhoto.jpeg';
+import LastCall from '../assets/LastCall.png';
+import Witness from '../assets/Witness.jpeg';
+import MissingBarista from '../assets/MissingBarista.jpeg';
+import Cedarwood from '../assets/MysteryAtCedarwood.jpeg';
+import RuthlessFire from '../assets/RuthlessFire.jpeg';
+
+import './CaseDetails.css';
+
+// Images associated with each investigation
+const caseImages = {
+    '0145': Disappearance,
+    '4381': LastCall,
+    '2377': Witness,
+    '8321': MissingBarista,
+    '8483': Cedarwood,
+    '3492': RuthlessFire
+};
 
 const witnessRoles = [
     'Potential Eyewitness',
@@ -46,6 +68,8 @@ function CaseContent({ selectedCase }) {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
+    const [selectedWitness, setSelectedWitness] = useState(null);
+
     const [savedCases, setSavedCases] = useState(() => {
         try {
             const storedCases = localStorage.getItem(
@@ -69,6 +93,7 @@ function CaseContent({ selectedCase }) {
 
     const savedCase = savedCases.includes(selectedCase.id);
 
+    // Retrieve potential witnesses from the Random User API
     useEffect(() => {
 
         const controller = new AbortController();
@@ -105,6 +130,7 @@ function CaseContent({ selectedCase }) {
 
     }, [selectedCase.id]);
 
+    // Add or remove an investigation from saved cases
     function toggleSavedCase() {
 
         let updatedCases;
@@ -128,6 +154,10 @@ function CaseContent({ selectedCase }) {
         setSavedCases(updatedCases);
     }
 
+    // Separate the first word from the rest of the title
+    const [firstWord, ...remainingWords] =
+        selectedCase.title.split(' ');
+
     return (
         <main className="container case-details-page">
 
@@ -138,89 +168,190 @@ function CaseContent({ selectedCase }) {
 
             <article className="case-details">
 
-                <header className="case-header">
+                {/* Main case overview */}
+                <section className="case-overview">
 
-                    <span className="case-category">
-                        {selectedCase.type}
-                    </span>
+                    <section className="case-image-container">
 
-                    <h1>{selectedCase.title}</h1>
+                        <img
+                            className="case-main-image"
+                            src={caseImages[selectedCase.id]}
+                            alt={`Illustration for ${selectedCase.title}`}
+                        />
 
-                    <span className="case-number">
-                        Case #{selectedCase.id}
-                    </span>
+                    </section>
 
-                    <span className="case-status">
-                        {selectedCase.status}
-                    </span>
+                    <section className="case-overview-content">
 
-                </header>
+                        <header className="case-header">
 
-                <section className="case-description">
+                            <span className="case-category">
+                                {selectedCase.type}
+                            </span>
 
-                    <p>{selectedCase.description}</p>
+                            <h1>
+                                {firstWord}{' '}
+                                <span>
+                                    {remainingWords.join(' ')}
+                                </span>
+                            </h1>
 
-                    <h2>{selectedCase.question}</h2>
+                            <div className="case-badges">
+
+                                <span className="case-number">
+                                    Case #{selectedCase.id}
+                                </span>
+
+                                <span
+                                    className={`case-status ${selectedCase.status.toLowerCase()}`}
+                                >
+                                    {selectedCase.status === 'Unsolved'
+                                        ? 'Unresolved'
+                                        : selectedCase.status}
+                                </span>
+
+                            </div>
+
+                        </header>
+
+                        <section className="case-description">
+
+                            <p>{selectedCase.description}</p>
+
+                            <p className="case-question">
+                                {selectedCase.question}
+                            </p>
+
+                        </section>
+
+                        {/* Case information */}
+                        <section className="case-information">
+
+                            <div className="case-info-grid">
+
+                                <div className="case-info-card">
+
+                                    <svg
+                                        className="case-info-icon"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                        aria-hidden="true"
+                                    >
+                                        <rect
+                                            x="3"
+                                            y="5"
+                                            width="18"
+                                            height="16"
+                                            rx="2"
+                                        />
+                                        <path d="M7 2v6M17 2v6M3 10h18" />
+                                        <circle
+                                            cx="8"
+                                            cy="15"
+                                            r="1.5"
+                                            fill="currentColor"
+                                        />
+                                    </svg>
+
+                                    <div>
+                                        <h3>
+                                            {selectedCase.type === 'Missing Person'
+                                                ? 'Last Seen'
+                                                : 'Incident Date'}
+                                        </h3>
+                                        <p>{selectedCase.date}</p>
+                                    </div>
+
+                                </div>
+
+                                <div className="case-info-card">
+
+                                    <svg
+                                        className="case-info-icon"
+                                        viewBox="0 0 24 24"
+                                        fill="currentColor"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="M12 2a9 9 0 0 0-9 9c0 6 9 12 9 12s9-6 9-12a9 9 0 0 0-9-9zm0 12a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" />
+                                    </svg>
+
+                                    <div>
+                                        <h3>Location</h3>
+                                        <p>{selectedCase.location}</p>
+                                    </div>
+
+                                </div>
+
+                                <div className="case-info-card">
+
+                                    <svg
+                                        className="case-info-icon"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                        aria-hidden="true"
+                                    >
+                                        <circle cx="12" cy="12" r="10" />
+                                        <circle
+                                            cx="12"
+                                            cy="9"
+                                            r="3"
+                                            fill="currentColor"
+                                        />
+                                        <path
+                                            d="M5 19c0-7 14-7 14 0"
+                                            fill="currentColor"
+                                        />
+                                    </svg>
+
+                                    <div>
+                                        <h3>Age</h3>
+                                        <p>{selectedCase.age}</p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                        {/* Investigation actions */}
+                        <section className="case-actions">
+
+                            <Link
+                                to={`/investigation-board/${selectedCase.id}`}
+                                className="begin-investigation-button"
+                            >
+                                Begin Investigation
+                                <span>→</span>
+                            </Link>
+
+                            <Button
+                                className="save-case-button"
+                                onClick={toggleSavedCase}
+                            >
+                                {savedCase
+                                    ? 'Remove Saved Case'
+                                    : 'Save Case'}
+                            </Button>
+
+                            <Link
+                                to={`/evidence/${selectedCase.id}`}
+                                className="evidence-locker-button"
+                            >
+                                Evidence Locker
+                            </Link>
+
+                        </section>
+
+                    </section>
 
                 </section>
 
-                <section className="case-information">
-
-                    <h2>Case Information</h2>
-
-                    <div className="case-info-grid">
-
-                        <Card className="case-info-card">
-                            <h3>Subject</h3>
-                            <p>{selectedCase.person}</p>
-                        </Card>
-
-                        <Card className="case-info-card">
-                            <h3>Age</h3>
-                            <p>{selectedCase.age}</p>
-                        </Card>
-
-                        <Card className="case-info-card">
-                            <h3>Incident Date</h3>
-                            <p>{selectedCase.date}</p>
-                        </Card>
-
-                        <Card className="case-info-card">
-                            <h3>Location</h3>
-                            <p>{selectedCase.location}</p>
-                        </Card>
-
-                    </div>
-
-                </section>
-
-                <section className="case-actions">
-
-                    <Link
-                        to={`/investigation-board/${selectedCase.id}`}
-                        className="begin-investigation-button"
-                    >
-                        Begin Investigation →
-                    </Link>
-
-                    <Link
-                        to={`/evidence/${selectedCase.id}`}
-                        className="evidence-locker-button"
-                    >
-                        Evidence Locker
-                    </Link>
-
-                    <Button
-                        className="save-case-button"
-                        onClick={toggleSavedCase}
-                    >
-                        {savedCase
-                            ? 'Remove Saved Case'
-                            : 'Save Case'}
-                    </Button>
-
-                </section>
-
+                {/* Potential witnesses retrieved from API */}
                 <section className="case-witnesses">
 
                     <h2>Potential Witnesses</h2>
@@ -230,7 +361,7 @@ function CaseContent({ selectedCase }) {
                         relevant to this investigation.
                     </p>
 
-                    <p>
+                    <p className="witness-disclaimer">
                         These profiles are randomly generated for
                         fictional investigation purposes.
                     </p>
@@ -240,29 +371,50 @@ function CaseContent({ selectedCase }) {
                     )}
 
                     {error && (
-                        <p>{error}</p>
+                        <p className="witness-error">{error}</p>
                     )}
 
                     <div className="witness-grid">
 
                         {witnesses.map((witness, index) => (
+
                             <Card
                                 key={witness.login.uuid}
                                 className="witness-card"
                             >
+
                                 <img
                                     src={witness.picture.medium}
                                     alt={`${witness.name.first} ${witness.name.last}`}
                                 />
 
-                                <h3>
-                                    {witness.name.first}{' '}
-                                    {witness.name.last}
-                                </h3>
+                                <div className="witness-details">
 
-                                <p>{witnessRoles[index]}</p>
+                                    <h3>
+                                        {witness.name.first}{' '}
+                                        {witness.name.last}
+                                    </h3>
+
+                                    <p>{witnessRoles[index]}</p>
+
+                                    <button
+                                        type="button"
+                                        className="view-witness-button"
+                                        onClick={() => setSelectedWitness({
+                                            witness,
+                                            role: witnessRoles[index],
+                                            information: witnessStatements[
+                                                selectedCase.id
+                                            ][index]
+                                        })}
+                                    >
+                                        View Profile →
+                                    </button>
+
+                                </div>
 
                             </Card>
+
                         ))}
 
                     </div>
@@ -270,6 +422,18 @@ function CaseContent({ selectedCase }) {
                 </section>
 
             </article>
+
+
+            {selectedWitness && (
+                <WitnessProfile
+                    witness={selectedWitness.witness}
+                    role={selectedWitness.role}
+                    information={selectedWitness.information}
+                    caseId={selectedCase.id}
+                    onClose={() => setSelectedWitness(null)}
+                />
+            )}
+
 
         </main>
     );

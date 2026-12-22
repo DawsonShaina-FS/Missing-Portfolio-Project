@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import Card from '../Components/Card';
+import './Home.css';
 
 function Home() {
     return (
@@ -78,14 +79,18 @@ function Home() {
 
                     <section className="community-content">
 
-                        <h2>Become a Part of the Investigation</h2>
+                        <h2>
+                            Become a Part <br />
+                            of the Investigation
+                        </h2>
+
                         <p>Search. Investigate. Share Your Theory.</p>
 
                         <Link
                             to="/profile"
                             className="join-community-button"
                         >
-                            Join The Community →
+                            Join The Community <span>→</span>
                         </Link>
 
                     </section>
@@ -93,18 +98,50 @@ function Home() {
                     <section className="community-stats">
 
                         <section className="community-stat">
+
+                            <svg
+                                className="community-icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2.5"
+                            >
+                                <circle cx="10" cy="10" r="7" />
+                                <path d="m15 15 7 7" />
+                            </svg>
+
                             <h3>125+</h3>
                             <p>Active Cases</p>
+
                         </section>
 
                         <section className="community-stat">
+
+                            <svg
+                                className="community-icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                            >
+                                <circle cx="12" cy="12" r="10" />
+                                <circle cx="12" cy="9" r="3" fill="currentColor" />
+                                <path
+                                    d="M5 19c0-7 14-7 14 0"
+                                    fill="currentColor"
+                                />
+                            </svg>
+
                             <h3>44k+</h3>
                             <p>Investigators</p>
+
                         </section>
 
                     </section>
 
                 </section>
+
+
 
                 <section className="home-bottom">
 
@@ -154,12 +191,29 @@ function Home() {
 
                         <section className="quick-links-grid">
 
-                            <Link to="/about" className="quick-link">
-                                Help / FAQs
+                            <Link to="/profile" className="quick-link">
+                                <span className="quick-link-icon">⚙</span>
+                                Settings
                             </Link>
 
-                            <Link to="/profile" className="quick-link">
-                                Settings
+                            <Link to="/cases" className="quick-link">
+                                <svg
+                                    className="quick-link-icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    aria-hidden="true"
+                                >
+                                    <circle cx="10" cy="10" r="7" />
+                                    <path d="m15 15 7 7" />
+                                </svg>
+                                Cases
+                            </Link>
+
+                            <Link to="/about" className="quick-link">
+                                <span className="quick-link-icon">?</span>
+                                Help / FAQs
                             </Link>
 
                         </section>
@@ -170,7 +224,7 @@ function Home() {
 
             </section>
 
-        </main>
+        </main >
     );
 }
 
