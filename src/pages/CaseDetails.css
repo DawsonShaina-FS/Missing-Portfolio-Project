@@ -1,11 +1,11 @@
-/* CASE DETAILS PAGE */
+/* case details page */
 
 .case-details-page {
     padding-top: 32px;
     padding-bottom: 40px;
 }
 
-/* BREADCRUMB NAVIGATION */
+/* breadcrumb that allows users to navigate back to investigations */
 
 .case-details-page .breadcrumb {
     display: flex;
@@ -25,7 +25,7 @@
     text-decoration: underline;
 }
 
-/* MAIN CASE OVERVIEW */
+/* displays the case image and information next to each other */
 
 .case-overview {
     display: grid;
@@ -38,7 +38,7 @@
     min-width: 0;
 }
 
-/* CASE IMAGE */
+/* main image associated with the investigation */
 
 .case-image-container {
     width: 100%;
@@ -56,7 +56,7 @@
     object-position: center;
 }
 
-/* CASE HEADER */
+/* case title and category */
 
 .case-details-page .case-header {
     margin-bottom: 26px;
@@ -81,11 +81,13 @@
     margin: 18px 0 16px;
 }
 
+/* wanted part of the case title to be blue like my original prototype */
+
 .case-details-page .case-header h1 span {
     color: var(--primary);
 }
 
-/* CASE BADGES */
+/* displays the case number and current status underneath the title */
 
 .case-badges {
     display: flex;
@@ -114,6 +116,8 @@
     text-transform: uppercase;
 }
 
+/* changes the color depending on the status of the case */
+
 .case-details-page .case-status.classified {
     background-color: #A78BFA;
 }
@@ -122,7 +126,7 @@
     background-color: #ACC6FF;
 }
 
-/* CASE DESCRIPTION */
+/* description of what happened and the question the user needs to answer */
 
 .case-details-page .case-description {
     margin-bottom: 30px;
@@ -139,13 +143,15 @@
     font-weight: 500;
 }
 
-/* CASE INFORMATION */
+/* additional case information underneath the description */
 
 .case-details-page .case-information {
     border-top: 1px solid var(--primary);
     padding-top: 26px;
     margin-top: 28px;
 }
+
+/* displays the date location and age in separate columns */
 
 .case-info-grid {
     display: grid;
@@ -177,7 +183,7 @@
     margin: 2px 0 0;
 }
 
-/* CASE ACTIONS */
+/* buttons that allow users to begin an investigation save a case or view evidence */
 
 .case-actions {
     display: flex;
@@ -187,6 +193,8 @@
     gap: 14px;
     margin-top: 40px;
 }
+
+/* shared styling so all three buttons have a consistent appearance */
 
 .begin-investigation-button,
 .save-case-button,
@@ -202,9 +210,12 @@
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
-    transition: background-color 0.2s,
+    transition:
+        background-color 0.2s,
         transform 0.2s;
 }
+
+/* wanted the begin investigation button to stand out from the other two */
 
 .begin-investigation-button {
     background-color: var(--primary);
@@ -235,7 +246,7 @@
     color: #111216;
 }
 
-/* POTENTIAL WITNESSES */
+/* potential witnesses section underneath the main case information */
 
 .case-witnesses {
     margin-top: 48px;
@@ -257,15 +268,21 @@
     margin: 8px 0;
 }
 
+/* letting users know the witness profiles are randomly generated */
+
 .case-witnesses .witness-disclaimer {
     font-size: 12px;
     color: var(--text-secondary);
     font-style: italic;
 }
 
+/* changes the text color if the api fails to retrieve the witnesses */
+
 .case-witnesses .witness-error {
     color: var(--danger);
 }
+
+/* displays the three witnesses next to each other on desktop */
 
 .witness-grid {
     display: grid;
@@ -273,6 +290,8 @@
     gap: 20px;
     margin-top: 24px;
 }
+
+/* styling for my reusable card component that displays each witness */
 
 .witness-card {
     display: flex;
@@ -289,6 +308,8 @@
     border-color: var(--primary);
 }
 
+/* makes the witness profile images circular */
+
 .witness-card img {
     width: 72px;
     height: 72px;
@@ -297,6 +318,8 @@
     border: 2px solid var(--primary);
     flex-shrink: 0;
 }
+
+/* name and role associated with each witness */
 
 .witness-details h3 {
     font-size: 16px;
@@ -310,69 +333,7 @@
     margin: 0;
 }
 
-/* RESPONSIVE STYLING */
-
-@media (max-width: 1100px) {
-
-    .case-overview {
-        gap: 28px;
-    }
-
-    .case-info-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .witness-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 768px) {
-
-    .case-overview {
-        grid-template-columns: 1fr;
-    }
-
-    .case-image-container {
-        aspect-ratio: 1.3 / 1;
-    }
-
-    .case-details-page .case-header h1 {
-        font-size: 32px;
-    }
-
-    .case-info-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .case-actions {
-        justify-content: flex-start;
-        margin-top: 28px;
-    }
-
-    .witness-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 480px) {
-
-    .case-info-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .case-actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .case-details-page .case-header h1 {
-        font-size: 26px;
-    }
-}
-
-/* INTERACTIVE WITNESS PROFILES */
+/* button that allows users to view more information about a witness */
 
 .view-witness-button {
     display: inline-block;
@@ -390,7 +351,9 @@
     text-decoration: underline;
 }
 
-/* WITNESS PROFILE MODAL */
+/* witness profile modal */
+
+/* wanted users to be able to view witness statements without leaving the page */
 
 .witness-modal {
     width: calc(100% - 32px);
@@ -405,10 +368,14 @@
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 }
 
+/* darkens and blurs the page behind the modal */
+
 .witness-modal::backdrop {
     background-color: rgba(0, 0, 0, 0.8);
     backdrop-filter: blur(5px);
 }
+
+/* heading and close button at the top of the modal */
 
 .witness-modal-header {
     display: flex;
@@ -433,6 +400,8 @@
     font-size: 30px;
     cursor: pointer;
 }
+
+/* displays a larger profile image along with the witnesses information */
 
 .witness-modal-profile {
     display: flex;
@@ -464,6 +433,8 @@
     color: var(--primary);
 }
 
+/* additional information about the witness displayed inside the modal */
+
 .witness-modal-information {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -483,6 +454,8 @@
     font-size: 14px;
     margin: 0;
 }
+
+/* separate sections for the witness statement and investigator notes */
 
 .witness-statement,
 .witness-investigator-notes {
@@ -507,11 +480,15 @@
     margin: 0;
 }
 
+/* reminding users that the witness information is fictional */
+
 .witness-modal .witness-disclaimer {
     font-size: 11px;
     color: var(--text-secondary);
     font-style: italic;
 }
+
+/* closes the modal so the user can continue investigating */
 
 .return-investigation-button {
     width: 100%;
@@ -530,7 +507,72 @@
     background-color: #D0DFFF;
 }
 
+/* adjusts the spacing and number of columns on smaller desktop screens */
+
+@media (max-width: 1100px) {
+    .case-overview {
+        gap: 28px;
+    }
+
+    .case-info-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .witness-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* moves the case information underneath the image on tablets */
+
+@media (max-width: 768px) {
+    .case-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .case-image-container {
+        aspect-ratio: 1.3 / 1;
+    }
+
+    .case-details-page .case-header h1 {
+        font-size: 32px;
+    }
+
+    .case-info-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .case-actions {
+        justify-content: flex-start;
+        margin-top: 28px;
+    }
+
+    /* stacks the witness cards instead of displaying them next to each other */
+
+    .witness-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* additional adjustments so everything fits properly on mobile */
+
 @media (max-width: 480px) {
+    .case-info-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .case-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .case-details-page .case-header h1 {
+        font-size: 26px;
+    }
+
+    /* reduces the spacing and image size inside the witness modal */
+
     .witness-modal {
         padding: 20px;
     }
@@ -546,5 +588,20 @@
 
     .witness-modal-profile h2 {
         font-size: 20px;
+    }
+}
+
+/* removes transitions and hover movement for users who prefer reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .case-details-page *,
+    .case-details-page *::before,
+    .case-details-page *::after {
+        transition: none;
+    }
+
+    .case-details-page .begin-investigation-button:hover {
+        transform: none;
     }
 }

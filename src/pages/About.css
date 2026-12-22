@@ -1,0 +1,521 @@
+/* about page */
+
+.about-page {
+    padding-top: 32px;
+    padding-bottom: 60px;
+}
+
+/* general styling for the headings and paragraphs on this page */
+
+.about-page h1,
+.about-page h2,
+.about-page h3,
+.about-page p {
+    margin-top: 0;
+}
+
+.about-page h2 {
+    font-size: 32px;
+    margin-bottom: 16px;
+    color: #F5F6FA;
+}
+
+.about-page p {
+    color: #B0B8CC;
+    line-height: 1.8;
+}
+
+/* smaller blue text displayed above the headings */
+
+.about-eyebrow {
+    display: block;
+    color: #ACC6FF;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    margin-bottom: 16px;
+}
+
+/* hero section at the top of the about page */
+
+.about-hero {
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    padding: 60px;
+    border-radius: 16px;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg,
+            rgba(10, 12, 19, 0.96) 0%,
+            rgba(10, 12, 19, 0.78) 45%,
+            rgba(10, 12, 19, 0.20) 100%),
+        url('../assets/Hero.webp');
+    background-size: cover;
+    background-position: center;
+    border: 1px solid #34394B;
+}
+
+.about-hero-content {
+    max-width: 650px;
+}
+
+.about-hero h1 {
+    color: #F5F6FA;
+    font-size: clamp(32px, 4.5vw, 60px);
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 24px;
+}
+
+/* wanted certain words in the headings to stand out */
+
+.about-hero h1 span,
+.about-introduction h2 span,
+.about-call h2 span {
+    color: #ACC6FF;
+}
+
+.about-hero p {
+    max-width: 470px;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+/* shared styling for the buttons that take users to the cases page */
+
+.about-primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 26px;
+    border-radius: 30px;
+    background-color: #ACC6FF;
+    color: #111216;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* adds a slight glow and lifts the button when hovering over it */
+
+.about-primary-button:hover {
+    background-color: #D0DEFF;
+    box-shadow: 0 0 20px rgba(172, 198, 255, 0.25);
+    transform: translateY(-2px);
+}
+
+/* section explaining what missing is and the purpose behind the application */
+
+.about-introduction {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+    padding: 80px 0;
+}
+
+.about-introduction-content p {
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+/* displays the image next to the introduction with a slight dark overlay */
+
+.about-introduction-image {
+    min-height: 320px;
+    border-radius: 16px;
+    border: 1px solid #34394B;
+    background:
+        linear-gradient(rgba(17, 18, 22, 0.12),
+            rgba(17, 18, 22, 0.35)),
+        url('../assets/BecomePartOfTheInvestigation.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+/* shared styling for the centered headings throughout the page */
+
+.about-section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 36px;
+}
+
+.about-section-heading p {
+    font-size: 14px;
+}
+
+/* section explaining how users can complete an investigation */
+
+.about-page .how-it-works {
+    padding-bottom: 60px;
+}
+
+/* displays all four investigation steps next to each other on desktop */
+
+.about-page .how-it-works-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* styling for my reusable card component used to display each step */
+
+.about-page .step-card {
+    background-color: #181C2F;
+    border: 1px solid #34394B;
+    border-radius: 14px;
+    padding: 28px 24px;
+    min-height: 240px;
+    transition:
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* wanted the cards to have the same hover effect as the other pages */
+
+.about-page .step-card:hover {
+    transform: translateY(-5px);
+    border-color: #ACC6FF;
+    box-shadow: 0 0 20px rgba(172, 198, 255, 0.10);
+}
+
+/* number displayed at the top of each investigation step */
+
+.step-number {
+    display: block;
+    color: #ACC6FF;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -2px;
+}
+
+/* small blue line separating the number from the step information */
+
+.step-divider {
+    width: 40px;
+    height: 2px;
+    background-color: #ACC6FF;
+    margin: 16px 0 22px;
+}
+
+.about-page .step-card h3 {
+    font-size: 17px;
+    color: #F5F6FA;
+    margin-bottom: 12px;
+}
+
+.about-page .step-card p {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+/* disclaimer reminding users that the investigations arent real */
+
+.about-disclaimer {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 30px;
+    background-color: #181C2F;
+    border: 1px solid #34394B;
+    border-left: 3px solid #ACC6FF;
+    border-radius: 12px;
+}
+
+/* information icon displayed next to the disclaimer */
+
+.about-disclaimer-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 54px;
+    height: 54px;
+    color: #ACC6FF;
+    background-color: rgba(172, 198, 255, 0.08);
+    border-radius: 50%;
+}
+
+.about-disclaimer h3 {
+    font-size: 16px;
+    color: #ACC6FF;
+    margin-bottom: 8px;
+}
+
+.about-disclaimer p {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+/* frequently asked questions section */
+
+.about-page .faq-section {
+    padding: 80px 0;
+    scroll-margin-top: 100px;
+}
+
+/* stacks the questions vertically and keeps them centered on the page */
+
+.about-page .faq-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* styling for each individual question and its corresponding answer */
+
+.about-page .faq-item {
+    background-color: #181C2F;
+    border: 1px solid #34394B;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+}
+
+/* highlights the question when hovering over it or when its expanded */
+
+.about-page .faq-item:hover,
+.about-page .faq-item[open] {
+    border-color: #ACC6FF;
+}
+
+/* using summary so users can click on the question to reveal the answer */
+
+.about-page .faq-item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 26px;
+    color: #F5F6FA;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+/* removes the default arrow since im creating my own plus and minus icons */
+
+.about-page .faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+/* changes the question to blue when its expanded */
+
+.about-page .faq-item[open] summary {
+    color: #ACC6FF;
+}
+
+/* answer displayed underneath the question */
+
+.about-page .faq-item p {
+    padding: 0 26px 24px;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* creating the plus and minus icons using css instead of importing icons */
+
+.faq-toggle {
+    position: relative;
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.faq-toggle::before,
+.faq-toggle::after {
+    content: '';
+    position: absolute;
+    background-color: #ACC6FF;
+    border-radius: 2px;
+}
+
+/* horizontal part of the plus icon */
+
+.faq-toggle::before {
+    width: 16px;
+    height: 2px;
+    top: 7px;
+    left: 0;
+}
+
+/* vertical part of the plus icon */
+
+.faq-toggle::after {
+    width: 2px;
+    height: 16px;
+    top: 0;
+    left: 7px;
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+/* changes the plus to a minus when the user expands the question */
+
+.faq-item[open] .faq-toggle::after {
+    transform: rotate(90deg);
+    opacity: 0;
+}
+
+/* section at the bottom encouraging users to begin an investigation */
+
+.about-page .about-call {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    padding: 50px 30px;
+    text-align: center;
+    border: 1px solid #34394B;
+    border-radius: 16px;
+    background:
+        linear-gradient(rgba(17, 18, 22, 0.80),
+            rgba(17, 18, 22, 0.94)),
+        url('../assets/Hero.webp');
+    background-size: cover;
+    background-position: center;
+}
+
+.about-call-content {
+    max-width: 600px;
+}
+
+.about-page .about-call h2 {
+    font-size: clamp(26px, 3vw, 38px);
+}
+
+.about-page .about-call p {
+    font-size: 15px;
+    margin-bottom: 26px;
+}
+
+/* adjusts the spacing and displays two investigation steps per row on smaller screens */
+
+@media (max-width: 1000px) {
+    .about-page .how-it-works-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-introduction {
+        gap: 30px;
+    }
+
+    .about-hero {
+        padding: 40px;
+    }
+}
+
+/* adjusts the layout and spacing for tablets and smaller devices */
+
+@media (max-width: 768px) {
+    .about-page {
+        padding-top: 20px;
+        padding-bottom: 40px;
+    }
+
+    .about-hero {
+        min-height: 380px;
+        padding: 30px;
+    }
+
+    /* moves the introduction image underneath the text */
+
+    .about-introduction {
+        grid-template-columns: 1fr;
+        padding: 50px 0;
+    }
+
+    .about-introduction-image {
+        min-height: 260px;
+    }
+
+    .about-page h2 {
+        font-size: 26px;
+    }
+
+    .about-page .faq-section {
+        padding: 50px 0;
+    }
+
+    .about-disclaimer {
+        align-items: flex-start;
+        padding: 20px;
+        gap: 16px;
+    }
+}
+
+/* additional adjustments so everything fits properly on mobile */
+
+@media (max-width: 480px) {
+    /* stacks the investigation steps instead of displaying them side by side */
+
+    .about-page .how-it-works-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-page .step-card {
+        min-height: auto;
+    }
+
+    .about-hero {
+        padding: 24px;
+    }
+
+    .about-hero h1 {
+        font-size: 30px;
+    }
+
+    .about-eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    /* reduces the spacing inside the faq section */
+
+    .about-page .faq-item summary {
+        padding: 18px;
+        font-size: 14px;
+    }
+
+    .about-page .faq-item p {
+        padding: 0 18px 18px;
+    }
+
+    .about-disclaimer-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .about-page .about-call {
+        padding: 36px 20px;
+    }
+}
+
+/* removes transitions and hover movement for users who prefer reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .about-page *,
+    .about-page *::before,
+    .about-page *::after {
+        transition: none;
+    }
+
+    .about-page .step-card:hover,
+    .about-page .about-primary-button:hover {
+        transform: none;
+    }
+}

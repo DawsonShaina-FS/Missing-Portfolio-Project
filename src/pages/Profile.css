@@ -1,120 +1,687 @@
+/* profile page */
+
 .profile-page {
-    padding: 32px 0;
+    padding-top: 32px;
+    padding-bottom: 40px;
 }
 
-.profile-header {
+/* breadcrumb at the top of the page */
+
+.profile-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    margin-bottom: 20px;
+    color: #B0B8CC;
+}
+
+.profile-breadcrumb a {
+    color: #ACC6FF;
+    text-decoration: none;
+}
+
+.profile-breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+/* welcome message and edit profile button */
+
+.profile-page .profile-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 20px;
     margin-bottom: 24px;
 }
 
 .profile-header h1 {
-    font-size: 36px;
+    color: #F5F6FA;
+    font-size: clamp(26px, 3vw, 36px);
     font-weight: 600;
-    margin: 0;
     line-height: 1.2;
+    margin: 0;
 }
 
 .profile-header p {
-    font-size: 16px;
-    font-weight: 400;
+    color: #B0B8CC;
+    font-size: 14px;
     margin: 8px 0 0;
 }
 
-.edit-profile-button {
-    padding: 12px 24px;
-    font-size: 12px;
+/* shared styling for the edit and save buttons */
+
+.profile-page .edit-profile-button,
+.profile-page .save-settings-button {
     background-color: #181C2F;
-    color: white;
-    border: none;
-    border-radius: 20px;
-    cursor: pointer;
-    border: 2px solid #ACC6FF;
-}
-
-.profile-page {
-    padding: 32px 0;
-}
-
-
-.edit-profile-button {
-    padding: 12px 24px;
-    font-size: 12px;
-    background-color: #181C2F;
-    color: white;
-    border-radius: 20px;
-    cursor: pointer;
     border: 1px solid #ACC6FF;
+    border-radius: 25px;
+    color: #F5F6FA;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
 }
 
-.edit-profile-button:hover {
+.profile-page .edit-profile-button:hover,
+.profile-page .save-settings-button:hover {
     background-color: #ACC6FF;
-    color: #181C2F;
+    color: #111216;
 }
 
-/* STATS CARD SCTN OF PROFILE */
-.stats-card {
-    display: flex;
+.profile-page .edit-profile-button {
+    display: inline-flex;
     align-items: center;
-    background-color: #181C2F;
-    border: none;
-    border-radius: 16px;
-    min-height: 184px;
-    padding: 24px;
-    margin-top: 24px;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 22px;
+    white-space: nowrap;
 }
+
+.edit-profile-button svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* card containing the users profile information and stats */
+
+.profile-page .stats-card {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr 1fr 1fr;
+    align-items: center;
+    min-height: 180px;
+    padding: 24px;
+    background-color: #181C2F;
+    border: 1px solid #23283D;
+    border-radius: 14px;
+    margin-bottom: 24px;
+}
+
+/* profile picture name and email */
 
 .profile-info {
     display: flex;
     align-items: center;
-    gap: 32px;
-    flex: 2.5;
+    gap: 30px;
+    padding: 0 24px;
+    min-width: 0;
 }
 
 .profile-img {
-    width: 132px;
-    height: 132px;
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
     object-fit: cover;
     object-position: top;
     border-radius: 50%;
-    border: 2px solid #ACC6FF;
+    border: 1px solid #ACC6FF;
 }
 
 .profile-details {
+    min-width: 0;
     text-align: left;
 }
 
 .profile-details h2 {
-    font-size: 24px;
-    margin: 0;
+    color: #F5F6FA;
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 6px;
+    overflow-wrap: anywhere;
 }
 
 .profile-details p {
-    font-size: 14px;
-    margin: 8px 0 20px;
+    color: #B0B8CC;
+    font-size: 13px;
+    margin: 0 0 18px;
+    overflow-wrap: anywhere;
 }
 
+/* displays the users current investigator level */
+
 .investigator-level {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
     background-color: #2D3455;
     border-radius: 20px;
     padding: 6px 12px;
-    font-size: 12px;
+    color: #DCE5FF;
+    font-size: 10px;
 }
 
+.investigator-level span {
+    color: #FFC247;
+    font-size: 15px;
+}
+
+/* solved cases investigations and achievements */
+
 .profile-stat {
-    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 110px;
+    padding: 12px;
     text-align: center;
     border-left: 1px solid #34394B;
-    padding: 24px 12px;
+}
+
+.profile-stat svg {
+    width: 34px;
+    height: 34px;
+    color: #ACC6FF;
+    margin-bottom: 12px;
 }
 
 .profile-stat h2 {
-    margin: 0;
+    color: #F5F6FA;
     font-size: 24px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0;
 }
 
 .profile-stat p {
-    margin: 4px 0;
-    font-size: 14px;
+    color: #F5F6FA;
+    font-size: 12px;
+    margin: 4px 0 0;
+}
+
+/* wanted the achievement icon to be gold instead of blue */
+
+.achievement-stat svg {
+    color: #FFC247;
+}
+
+/* places saved investigations and history next to each other */
+
+.profile-page .profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* shared styling for the cards on the profile page */
+
+.profile-page .saved-investigations,
+.profile-page .investigation-history,
+.profile-page .account-settings {
+    background-color: #181C2F;
+    border: 1px solid #23283D;
+    border-radius: 14px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.profile-page .saved-investigations,
+.profile-page .investigation-history {
+    min-height: 290px;
+}
+
+/* headings and icons at the top of each card */
+
+.profile-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.profile-card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-card-title svg {
+    width: 22px;
+    height: 22px;
+    color: #ACC6FF;
+    flex-shrink: 0;
+}
+
+.profile-card-title h2 {
+    color: #F5F6FA;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.profile-card-subtitle {
+    color: #B0B8CC;
+    font-size: 12px;
+    margin: -6px 0 12px 32px;
+}
+
+.profile-view-all {
+    color: #ACC6FF;
+    text-decoration: none;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.profile-view-all:hover {
+    text-decoration: underline;
+}
+
+/* allows users to scroll through their investigations without stretching the entire card */
+
+.profile-case-list {
+    display: flex;
+    flex-direction: column;
+    max-height: 340px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #34394B transparent;
+}
+
+/* styling for each saved case and investigation history item */
+
+.profile-page .saved-case,
+.profile-page .investigation-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid #34394B;
+}
+
+/* removes the divider from the last item */
+
+.profile-page .saved-case:last-child,
+.profile-page .investigation-item:last-child {
+    border-bottom: none;
+}
+
+.profile-case-link {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex: 1;
+    min-width: 0;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* images displayed next to each case */
+
+.profile-case-thumbnail {
+    width: 125px;
+    height: 58px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: filter 0.2s ease;
+}
+
+.profile-case-link:hover .profile-case-thumbnail {
+    filter: brightness(1.2);
+}
+
+/* case title and additional information */
+
+.profile-case-details {
+    min-width: 0;
+}
+
+.profile-case-details h3 {
+    color: #F5F6FA;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin: 0 0 6px;
+}
+
+.profile-case-link:hover h3 {
+    color: #ACC6FF;
+}
+
+.profile-case-details p {
+    color: #B0B8CC;
+    font-size: 11px;
+    margin: 0;
+}
+
+/* bookmark button used to remove a saved investigation */
+
+.profile-page .remove-case-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    color: #ACC6FF;
+    padding: 8px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.remove-case-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* changes the bookmark to red when hovering over it */
+
+.profile-page .remove-case-button:hover {
+    color: #FF8585;
+    transform: scale(1.1);
+}
+
+/* different colors depending on the investigation status */
+
+.history-completed {
+    color: #81D9A0;
+}
+
+.history-in-progress {
+    color: #ACC6FF;
+}
+
+/* what the user sees if they havent saved or started any investigations yet */
+
+.profile-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 190px;
+    padding: 24px 12px;
+    text-align: center;
+}
+
+.profile-empty-state svg {
+    width: 32px;
+    height: 32px;
+    color: #ACC6FF;
+    opacity: 0.7;
+    margin-bottom: 16px;
+}
+
+.profile-empty-state h3 {
+    color: #F5F6FA;
+    font-size: 15px;
+    margin: 0 0 8px;
+}
+
+.profile-empty-state p {
+    color: #B0B8CC;
+    font-size: 12px;
+    max-width: 260px;
+    margin: 0 0 16px;
+}
+
+.profile-empty-state a {
+    color: #ACC6FF;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.profile-empty-state a:hover {
+    text-decoration: underline;
+}
+
+/* account settings takes up the entire width underneath both cards */
+
+.profile-page .account-settings {
+    grid-column: 1 / -1;
+}
+
+.profile-settings-form {
+    width: 100%;
+    max-width: 900px;
+    margin: 18px auto 0;
+}
+
+/* fields where users can change their display name and email */
+
+.profile-page .settings-field {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr) 30px;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 20px;
+    border-bottom: 1px solid #34394B;
+}
+
+.profile-page .settings-field:first-child {
+    border-top: 1px solid #34394B;
+}
+
+.profile-page .settings-field label {
+    color: #F5F6FA;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.profile-page .settings-field input {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: #F5F6FA;
+    font-size: 13px;
+    padding: 8px 12px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+/* highlights the field when the user is editing their information */
+
+.profile-page .settings-field input:hover {
+    background-color: #23283D;
+}
+
+.profile-page .settings-field input:focus {
+    background-color: #23283D;
+    border-color: #ACC6FF;
+}
+
+.profile-page .settings-field input::placeholder {
+    color: #78829B;
+}
+
+.profile-page .settings-field .settings-arrow {
+    color: #ACC6FF;
+    font-size: 22px;
+    cursor: pointer;
+    text-align: center;
+}
+
+/* message and save button at the bottom of account settings */
+
+.settings-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-top: 22px;
+}
+
+.settings-message {
+    color: #ACC6FF;
+    font-size: 12px;
+    margin: 0;
+}
+
+.profile-page .save-settings-button {
+    min-width: 125px;
+    padding: 10px 28px;
+}
+
+/* adjusts the image sizes and spacing on smaller desktop screens */
+
+@media (max-width: 1100px) {
+    .profile-info {
+        gap: 20px;
+        padding: 0 12px;
+    }
+
+    .profile-img {
+        width: 95px;
+        height: 95px;
+    }
+
+    .profile-details h2 {
+        font-size: 18px;
+    }
+
+    .profile-case-thumbnail {
+        width: 100px;
+        height: 55px;
+    }
+
+    .profile-case-link {
+        gap: 14px;
+    }
+}
+
+/* moves the profile information above the stats on smaller screens */
+
+@media (max-width: 850px) {
+    .profile-page .stats-card {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px 0;
+    }
+
+    .profile-info {
+        grid-column: 1 / -1;
+        justify-content: center;
+        padding: 12px 0 24px;
+        border-bottom: 1px solid #34394B;
+    }
+
+    .profile-stat:nth-child(2) {
+        border-left: none;
+    }
+
+    /* stacks the cards instead of displaying them side by side */
+
+    .profile-page .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-case-thumbnail {
+        width: 125px;
+        height: 60px;
+    }
+
+    .profile-page .saved-investigations,
+    .profile-page .investigation-history {
+        min-height: 240px;
+    }
+}
+
+/* additional adjustments so everything fits on mobile */
+
+@media (max-width: 480px) {
+    .profile-page {
+        padding-top: 24px;
+    }
+
+    .profile-page .profile-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .profile-page .stats-card {
+        padding: 18px 12px;
+    }
+
+    .profile-info {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-details {
+        text-align: center;
+    }
+
+    .profile-img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .profile-stat {
+        padding: 8px 4px;
+    }
+
+    .profile-stat svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    .profile-stat h2 {
+        font-size: 20px;
+    }
+
+    .profile-stat p {
+        font-size: 10px;
+    }
+
+    .profile-page .saved-investigations,
+    .profile-page .investigation-history,
+    .profile-page .account-settings {
+        padding: 16px;
+    }
+
+    .profile-card-title h2 {
+        font-size: 14px;
+    }
+
+    .profile-view-all {
+        font-size: 10px;
+    }
+
+    .profile-case-thumbnail {
+        width: 85px;
+        height: 50px;
+    }
+
+    .profile-case-link {
+        gap: 12px;
+    }
+
+    .profile-case-details h3 {
+        font-size: 11px;
+    }
+
+    /* moves the labels above the input fields on mobile */
+
+    .profile-page .settings-field {
+        grid-template-columns: minmax(0, 1fr) 25px;
+        gap: 6px;
+        padding: 12px 0;
+    }
+
+    .profile-page .settings-field>label:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .settings-footer {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+}
+
+/* disables transitions for users who prefer reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .profile-page *,
+    .profile-page *::before,
+    .profile-page *::after {
+        transition: none;
+    }
+
+    .profile-page .remove-case-button:hover {
+        transform: none;
+    }
 }

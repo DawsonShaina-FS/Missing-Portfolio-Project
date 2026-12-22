@@ -134,25 +134,46 @@ Profile.jsx - Local Storage is used to obtain and show investigations, remove pr
 <br>
 
 ### Milestone 4
-⚙️ Overview - Write overview here.
+⚙️ Overview - During this milestone, I primarily focused on styling my application to more closely resemble my original Figma prototype. I also took the time to revisit some of the functionality I implemented during Milestone #3 and make improvements where I felt they were necessary to enhance the overall user experience.
 <br>
-🌵 Challenges - Write challenges here.
+🌵 Challenges - One of my biggest challenges during this milestone was maintaining design consistency throughout all seven pages of my application. Styling the Investigation Board was particularly challenging because I wanted to incorporate images and make it resemble my original prototype without compromising the functionality I had already implemented using React Flow.
 <br>
-🏆 Accomplishments - Write Accomplishments here.
+🏆 Accomplishments - I was able to successfully style all seven pages of my application, implement additional functionality, improve the responsiveness of my application, and make several improvements to the overall user experience. I also implemented lazy loading to improve application performance and took the time to clean up my code and add more descriptive comments.
 <br>
-🔮 Next Steps - Write your next steps here.
+🔮 Next Steps - Although I'm satisfied with how my application turned out, there's still quite a bit I'd like to implement in the future. I'd like to incorporate user authentication and a database so users can access their investigations across multiple devices. I'd also like to expand the number of investigations available and improve the way users' theories are evaluated.
 
 <br>
 
 Please discuss the following:  
+
 #### Changes
-- Discuss any changes or updates that you have made to your site since Milestone #3.
+Since Milestone #3, I've made quite a few changes to my application, both visually and in regard to its functionality. Some of these changes include:
+
+- Styled all seven pages to more closely resemble my original Figma prototype.
+- Incorporated images for each investigation and its corresponding evidence.
+- Implemented interactive witness profiles so users can view witness statements, credibility, and investigator notes.
+- Implemented evidence modals that allow users to review more detailed information without having to navigate away from the Evidence Locker.
+- Improved the appearance of the Investigation Board by incorporating images into my React Flow nodes.
+- Updated the Profile page so the users investigator level, achievements, solved cases, and investigation history are no longer static and instead reflect their actual progress.
+- Made improvements to the search and filtering interface.
+- Implemented an interactive FAQ section on the About page.
+- Implemented lazy loading to reduce the initial JavaScript bundle size and improve application performance.
+- Incorporated responsive styling throughout the application.
+- Cleaned up my code, removed unnecessary styling, and added additional comments.
+
+I also tested the functionality of my application and successfully ran ESLint and a production build with no errors. There is still a warning associated with an external dependency used by React Flow, however it doesn't prevent the application from compiling.
 
 #### Styling
-- Discuss the process you used to style your page.
+I decided to utilize custom CSS rather than incorporate a CSS framework or styling library because I wanted to have more control over the appearance of my application. Given the amount of time I spent developing my original Figma prototype, it was important to me that the finished application resembled it as closely as possible.
+
+I created a separate stylesheet for each page to keep my styling organized and utilized global styling and CSS variables to maintain design consistency throughout the application. I also continued utilizing my reusable components which saved me quite a bit of time and helped minimize repetitive code.
+
+Throughout the styling process, I utilized Flexbox, CSS Grid, media queries, gradients, transitions, and various hover effects. I wanted to maintain the darker color scheme and light blue accents from my original prototype to create a more immersive investigation experience.
+
+I also wanted to ensure that users weren't limited to accessing the application on a desktop, so I incorporated responsive styling to accommodate various screen sizes. I incorporated reduced motion styling as well for users who prefer less movement and animation.
 
 #### Link To Overview Video
-- Once it is created, put the link to your overview video of your site here.
+[Overview Video - Coming Soon]
 
 <br>
 <br>

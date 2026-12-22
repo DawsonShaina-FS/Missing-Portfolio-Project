@@ -1,0 +1,670 @@
+/* evidence locker page */
+
+.evidence-page {
+    padding-top: 32px;
+    padding-bottom: 48px;
+}
+
+/* breadcrumb at the top of the page */
+
+.evidence-page .breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.evidence-page .breadcrumb a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.evidence-page .breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+/* page heading and case number */
+
+.evidence-header {
+    margin-bottom: 32px;
+}
+
+.evidence-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.evidence-header h1 {
+    font-size: 32px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+}
+
+.evidence-header p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin: 0;
+}
+
+.evidence-case-tag {
+    background-color: var(--navigation);
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: 30px;
+    padding: 8px 18px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* buttons that allow users to filter evidence by category */
+
+.evidence-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.evidence-filter {
+    padding: 10px 24px;
+    background-color: var(--navigation);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.evidence-filter:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* highlights whichever category the user currently has selected */
+
+.evidence-filter.active {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #111216;
+    font-weight: 600;
+}
+
+/* displays how many pieces of evidence are being shown */
+
+.evidence-results {
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin: 0 0 20px;
+}
+
+/* displays four evidence cards per row on desktop */
+
+.evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    gap: 24px;
+}
+
+/* styling for each evidence card */
+
+.evidence-page .evidence-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--navigation);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    padding: 0;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* wanted the cards to have a slight glow when hovering over them */
+
+.evidence-page .evidence-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 0 18px rgba(172, 198, 255, 0.15);
+    transform: translateY(-4px);
+}
+
+/* images displayed at the top of each evidence card */
+
+.evidence-image {
+    position: relative;
+    height: 220px;
+    background-color: var(--surface);
+    overflow: hidden;
+}
+
+.evidence-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+/* slightly enlarges the image when hovering over the card */
+
+.evidence-card:hover .evidence-image img {
+    transform: scale(1.05);
+}
+
+/* label that displays the type of evidence over the image */
+
+.evidence-type {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    max-width: calc(100% - 24px);
+    padding: 6px 10px;
+    background-color: rgba(17, 18, 22, 0.85);
+    color: var(--primary);
+    border: 1px solid rgba(172, 198, 255, 0.4);
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+/* placeholder for evidence that doesnt have an image */
+
+.evidence-placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg,
+            #181C2F,
+            #252E46);
+    color: var(--primary);
+}
+
+.evidence-placeholder span {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* information displayed underneath each evidence image */
+
+.evidence-card-content {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.evidence-card-content h2 {
+    min-height: 44px;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0 0 6px;
+}
+
+.evidence-number {
+    font-size: 11px;
+    color: var(--primary);
+}
+
+.evidence-description {
+    min-height: 44px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin: 12px 0 20px;
+}
+
+/* button that opens the evidence details modal */
+
+.view-evidence-button {
+    width: 100%;
+    padding: 10px 16px;
+    background-color: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: 30px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.view-evidence-button:hover {
+    background-color: var(--primary);
+    color: #111216;
+}
+
+/* what the user sees if there isnt any evidence in the selected category */
+
+.no-evidence {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 280px;
+    padding: 40px 20px;
+    background-color: var(--navigation);
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+}
+
+.no-evidence svg {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.no-evidence h2 {
+    font-size: 20px;
+    margin: 0 0 8px;
+}
+
+.no-evidence p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin: 0 0 20px;
+}
+
+/* allows the user to reset the filter and view all evidence again */
+
+.view-all-evidence-button {
+    background-color: var(--primary);
+    color: #111216;
+    border: none;
+    border-radius: 30px;
+    padding: 10px 24px;
+    cursor: pointer;
+}
+
+/* navigation buttons at the bottom of the evidence locker */
+
+.evidence-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 40px;
+}
+
+.evidence-page .back-to-case-button,
+.evidence-page .begin-investigation-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 24px;
+    border: 1px solid var(--primary);
+    border-radius: 30px;
+    font-size: 13px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.evidence-page .back-to-case-button {
+    background-color: transparent;
+    color: var(--primary);
+}
+
+.evidence-page .begin-investigation-button {
+    background-color: var(--primary);
+    color: #111216;
+}
+
+.evidence-page .back-to-case-button:hover {
+    background-color: var(--primary);
+    color: #111216;
+}
+
+.evidence-page .begin-investigation-button:hover {
+    background-color: #D0DFFF;
+}
+
+/* evidence modal */
+
+/* displays additional evidence information without taking the user to another page */
+
+.evidence-modal {
+    position: fixed;
+    width: min(850px, calc(100% - 32px));
+    max-height: 90vh;
+    margin: auto;
+    padding: 0;
+    background-color: #181C2F;
+    color: var(--text-primary);
+    border: 1px solid var(--primary);
+    border-radius: 20px;
+    overflow-y: auto;
+    box-shadow: 0 0 40px rgba(172, 198, 255, 0.15);
+}
+
+/* darkens and blurs the page behind the modal */
+
+.evidence-modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(6px);
+}
+
+.evidence-modal-content {
+    position: relative;
+    padding: 36px;
+}
+
+/* close button in the top right corner of the modal */
+
+.close-evidence-modal {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 34px;
+    height: 34px;
+    background-color: transparent;
+    color: var(--primary);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.close-evidence-modal:hover {
+    background-color: var(--primary);
+    color: #111216;
+}
+
+/* evidence type title and evidence number at the top of the modal */
+
+.evidence-modal-tag {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: rgba(172, 198, 255, 0.1);
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: 20px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.evidence-modal-content>h2 {
+    font-size: 30px;
+    font-weight: 600;
+    margin: 16px 0 4px;
+}
+
+.modal-evidence-number {
+    font-size: 13px;
+    color: var(--primary);
+    margin: 0 0 24px;
+}
+
+/* separates the evidence image from the information associated with it */
+
+.evidence-modal-overview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-bottom: 30px;
+}
+
+/* larger version of the evidence image displayed inside the modal */
+
+.evidence-modal-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
+    background-color: #111216;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* using contain instead of cover so the user can see the entire image */
+
+.evidence-modal-image img {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+}
+
+/* placeholder inside the modal if an image isnt available */
+
+.modal-image-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    color: var(--primary);
+    padding: 24px;
+}
+
+.modal-image-placeholder span {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* information displayed next to the evidence image */
+
+.evidence-modal-information {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.evidence-modal-information>div {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.evidence-modal-information span {
+    color: var(--text-secondary);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.evidence-modal-information p {
+    font-size: 14px;
+    margin: 4px 0 0;
+}
+
+/* highlights the current status of the evidence */
+
+.evidence-modal-information .modal-evidence-status {
+    display: inline-block;
+    padding: 5px 12px;
+    background-color: rgba(172, 198, 255, 0.1);
+    color: var(--primary);
+    border: 1px solid rgba(172, 198, 255, 0.4);
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+/* separate sections for the observations findings and significance of the evidence */
+
+.evidence-report-section {
+    padding: 20px;
+    margin-bottom: 16px;
+    background-color: #111216;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    border-radius: 10px;
+}
+
+.evidence-report-section h3 {
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: 500;
+    margin: 0 0 10px;
+}
+
+.evidence-report-section p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* disclaimer reminding users that the evidence is fictional */
+
+.evidence-modal-disclaimer {
+    font-size: 11px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 24px 0;
+}
+
+/* closes the modal and returns the user to the evidence locker */
+
+.return-to-evidence-button {
+    display: block;
+    margin-left: auto;
+    padding: 12px 24px;
+    background-color: var(--primary);
+    color: #111216;
+    border: none;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.return-to-evidence-button:hover {
+    background-color: #D0DFFF;
+}
+
+/* adjusts the grid to three cards per row on smaller desktop screens */
+
+@media (max-width: 1100px) {
+    .evidence-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .evidence-image {
+        height: 200px;
+    }
+}
+
+/* tablet styling */
+
+@media (max-width: 768px) {
+    .evidence-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .evidence-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .evidence-header h1 {
+        font-size: 26px;
+    }
+
+    .evidence-filter {
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+
+    .evidence-card-content {
+        padding: 16px;
+    }
+
+    /* moves the evidence information underneath the image inside the modal */
+
+    .evidence-modal-content {
+        padding: 24px;
+    }
+
+    .evidence-modal-overview {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .evidence-modal-image {
+        min-height: 240px;
+    }
+
+    .evidence-modal-content>h2 {
+        font-size: 24px;
+    }
+
+    .evidence-modal-information {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+}
+
+/* additional adjustments for mobile devices */
+
+@media (max-width: 480px) {
+    .evidence-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .evidence-image {
+        height: 260px;
+    }
+
+    .evidence-card-content h2,
+    .evidence-description {
+        min-height: auto;
+    }
+
+    .evidence-actions {
+        flex-direction: column;
+    }
+
+    .evidence-page .back-to-case-button,
+    .evidence-page .begin-investigation-button {
+        width: 100%;
+    }
+
+    /* adjusts the modal so the information fits on smaller screens */
+
+    .evidence-modal-content {
+        padding: 20px;
+    }
+
+    .evidence-modal-information {
+        grid-template-columns: 1fr;
+    }
+
+    .return-to-evidence-button {
+        width: 100%;
+    }
+}
+
+/* removes animations and transitions for users who pwnt reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .evidence-page *,
+    .evidence-page *::before,
+    .evidence-page *::after {
+        animation: none;
+        transition: none;
+    }
+
+    .evidence-page .evidence-card:hover,
+    .evidence-card:hover .evidence-image img {
+        transform: none;
+    }
+}

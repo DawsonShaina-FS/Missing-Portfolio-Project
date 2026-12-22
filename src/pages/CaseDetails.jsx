@@ -3,10 +3,10 @@ import { Link, useParams } from 'react-router-dom';
 
 import Button from '../Components/Button';
 import Card from '../Components/Card';
+import WitnessProfile from '../Components/WitnessProfile';
+
 import cases from '../Data/Cases';
 import witnessStatements from '../Data/Witnesses';
-
-import WitnessProfile from '../Components/WitnessProfile';
 
 import Disappearance from '../assets/DisappearanceViewCasePhoto.jpeg';
 import LastCall from '../assets/LastCall.png';
@@ -17,7 +17,7 @@ import RuthlessFire from '../assets/RuthlessFire.jpeg';
 
 import './CaseDetails.css';
 
-// Images associated with each investigation
+// assigns each investigation its corresponding image based on the case id
 const caseImages = {
     '0145': Disappearance,
     '4381': LastCall,
@@ -27,6 +27,7 @@ const caseImages = {
     '3492': RuthlessFire
 };
 
+// roles assigned to the witnesses retrieved from the api
 const witnessRoles = [
     'Potential Eyewitness',
     'Person of Interest',
@@ -34,13 +35,16 @@ const witnessRoles = [
 ];
 
 function CaseDetails() {
-
+    // gets the case id from the url
+    // defaults to the disappearance if an id isnt provided
     const { id = '0145' } = useParams();
 
+    // finds the case associated with the id
     const selectedCase = cases.find(
         (item) => item.id === id
     );
 
+    // displays this message if the case doesnt exist
     if (!selectedCase) {
         return (
             <main className="container case-details-page">
@@ -54,6 +58,7 @@ function CaseDetails() {
         );
     }
 
+    // resets the component when the user switches to another investigation
     return (
         <CaseContent
             key={id}
@@ -63,13 +68,15 @@ function CaseDetails() {
 }
 
 function CaseContent({ selectedCase }) {
-
+    // keeps track of the witnesses and whether the api is still loading
     const [witnesses, setWitnesses] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
+    // keeps track of which witness profile the user wants to view
     const [selectedWitness, setSelectedWitness] = useState(null);
 
+    // retrieves the users saved investigations from local storage
     const [savedCases, setSavedCases] = useState(() => {
         try {
             const storedCases = localStorage.getItem(
@@ -80,44 +87,48 @@ function CaseContent({ selectedCase }) {
                 return JSON.parse(storedCases);
             }
 
+            // checks for cases saved using my previous local storage setup
             const previousCase = localStorage.getItem(
                 'missing-saved-case'
             );
 
             return previousCase ? [previousCase] : [];
-
         } catch {
             return [];
         }
     });
 
+    // checks if the user has already saved this investigation
     const savedCase = savedCases.includes(selectedCase.id);
 
-    // Retrieve potential witnesses from the Random User API
+    // using the random user api to retrieve three potential witnesses for each case
     useEffect(() => {
-
         const controller = new AbortController();
 
         async function fetchWitnesses() {
             try {
+                // using the case id as part of the seed so each case has consistent witness profiles
                 const response = await fetch(
                     `https://randomuser.me/api/1.4/?results=3&nat=us&seed=missing${selectedCase.id}`,
                     { signal: controller.signal }
                 );
 
+                // checks if the request was successful
                 if (!response.ok) {
                     throw new Error('Unable to retrieve witnesses.');
                 }
 
+                // converts the response to json and stores the witnesses
                 const data = await response.json();
 
                 setWitnesses(data.results);
-
             } catch (error) {
+                // displays an error if the witnesses couldnt be retrieved
                 if (error.name !== 'AbortError') {
                     setError('Unable to load potential witnesses.');
                 }
             } finally {
+                // stops displaying the loading message once the request is finished
                 if (!controller.signal.aborted) {
                     setLoading(false);
                 }
@@ -126,13 +137,12 @@ function CaseContent({ selectedCase }) {
 
         fetchWitnesses();
 
+        // cancels the request if the user leaves the page or switches cases
         return () => controller.abort();
-
     }, [selectedCase.id]);
 
-    // Add or remove an investigation from saved cases
+    // allows the user to save or remove an investigation from their profile
     function toggleSavedCase() {
-
         let updatedCases;
 
         if (savedCase) {
@@ -146,6 +156,7 @@ function CaseContent({ selectedCase }) {
             ];
         }
 
+        // saves the updated list so the user doesnt lose their saved cases after refreshing
         localStorage.setItem(
             'missing-saved-cases',
             JSON.stringify(updatedCases)
@@ -154,12 +165,14 @@ function CaseContent({ selectedCase }) {
         setSavedCases(updatedCases);
     }
 
-    // Separate the first word from the rest of the title
+    // separates the first word from the rest of the title so i can style them differently
     const [firstWord, ...remainingWords] =
         selectedCase.title.split(' ');
 
     return (
         <main className="container case-details-page">
+
+            {/* breadcrumb that allows the user to return to all investigations */}
 
             <nav className="breadcrumb">
                 <Link to="/cases">← Investigations</Link>
@@ -168,23 +181,22 @@ function CaseContent({ selectedCase }) {
 
             <article className="case-details">
 
-                {/* Main case overview */}
+                {/* main case overview with the image on the left and information on the right */}
+
                 <section className="case-overview">
-
                     <section className="case-image-container">
-
                         <img
                             className="case-main-image"
                             src={caseImages[selectedCase.id]}
                             alt={`Illustration for ${selectedCase.title}`}
                         />
-
                     </section>
 
                     <section className="case-overview-content">
 
-                        <header className="case-header">
+                        {/* displays the case category title number and current status */}
 
+                        <header className="case-header">
                             <span className="case-category">
                                 {selectedCase.type}
                             </span>
@@ -197,7 +209,6 @@ function CaseContent({ selectedCase }) {
                             </h1>
 
                             <div className="case-badges">
-
                                 <span className="case-number">
                                     Case #{selectedCase.id}
                                 </span>
@@ -209,28 +220,27 @@ function CaseContent({ selectedCase }) {
                                         ? 'Unresolved'
                                         : selectedCase.status}
                                 </span>
-
                             </div>
-
                         </header>
 
-                        <section className="case-description">
+                        {/* gives the user some background information about the investigation */}
 
+                        <section className="case-description">
                             <p>{selectedCase.description}</p>
 
                             <p className="case-question">
                                 {selectedCase.question}
                             </p>
-
                         </section>
 
-                        {/* Case information */}
-                        <section className="case-information">
+                        {/* additional information associated with the case */}
 
+                        <section className="case-information">
                             <div className="case-info-grid">
 
-                                <div className="case-info-card">
+                                {/* displays the date and changes the heading depending on the type of case */}
 
+                                <div className="case-info-card">
                                     <svg
                                         className="case-info-icon"
                                         viewBox="0 0 24 24"
@@ -246,7 +256,9 @@ function CaseContent({ selectedCase }) {
                                             height="16"
                                             rx="2"
                                         />
+
                                         <path d="M7 2v6M17 2v6M3 10h18" />
+
                                         <circle
                                             cx="8"
                                             cy="15"
@@ -261,13 +273,14 @@ function CaseContent({ selectedCase }) {
                                                 ? 'Last Seen'
                                                 : 'Incident Date'}
                                         </h3>
+
                                         <p>{selectedCase.date}</p>
                                     </div>
-
                                 </div>
 
-                                <div className="case-info-card">
+                                {/* location associated with the investigation */}
 
+                                <div className="case-info-card">
                                     <svg
                                         className="case-info-icon"
                                         viewBox="0 0 24 24"
@@ -281,11 +294,11 @@ function CaseContent({ selectedCase }) {
                                         <h3>Location</h3>
                                         <p>{selectedCase.location}</p>
                                     </div>
-
                                 </div>
 
-                                <div className="case-info-card">
+                                {/* age of the person associated with the case */}
 
+                                <div className="case-info-card">
                                     <svg
                                         className="case-info-icon"
                                         viewBox="0 0 24 24"
@@ -295,12 +308,14 @@ function CaseContent({ selectedCase }) {
                                         aria-hidden="true"
                                     >
                                         <circle cx="12" cy="12" r="10" />
+
                                         <circle
                                             cx="12"
                                             cy="9"
                                             r="3"
                                             fill="currentColor"
                                         />
+
                                         <path
                                             d="M5 19c0-7 14-7 14 0"
                                             fill="currentColor"
@@ -311,15 +326,15 @@ function CaseContent({ selectedCase }) {
                                         <h3>Age</h3>
                                         <p>{selectedCase.age}</p>
                                     </div>
-
                                 </div>
-
                             </div>
-
                         </section>
 
-                        {/* Investigation actions */}
+                        {/* buttons that allow users to interact with the current investigation */}
+
                         <section className="case-actions">
+
+                            {/* takes the user to the investigation board for this specific case */}
 
                             <Link
                                 to={`/investigation-board/${selectedCase.id}`}
@@ -328,6 +343,8 @@ function CaseContent({ selectedCase }) {
                                 Begin Investigation
                                 <span>→</span>
                             </Link>
+
+                            {/* using my reusable button component to save or remove a case */}
 
                             <Button
                                 className="save-case-button"
@@ -338,22 +355,21 @@ function CaseContent({ selectedCase }) {
                                     : 'Save Case'}
                             </Button>
 
+                            {/* takes the user to the evidence associated with this case */}
+
                             <Link
                                 to={`/evidence/${selectedCase.id}`}
                                 className="evidence-locker-button"
                             >
                                 Evidence Locker
                             </Link>
-
                         </section>
-
                     </section>
-
                 </section>
 
-                {/* Potential witnesses retrieved from API */}
-                <section className="case-witnesses">
+                {/* potential witnesses retrieved from the random user api */}
 
+                <section className="case-witnesses">
                     <h2>Potential Witnesses</h2>
 
                     <p>
@@ -361,27 +377,35 @@ function CaseContent({ selectedCase }) {
                         relevant to this investigation.
                     </p>
 
+                    {/* letting users know that the witness profiles arent real case participants */}
+
                     <p className="witness-disclaimer">
                         These profiles are randomly generated for
                         fictional investigation purposes.
                     </p>
 
+                    {/* displays a message while waiting for the api to return the witnesses */}
+
                     {loading && (
                         <p>Loading potential witnesses...</p>
                     )}
+
+                    {/* displays an error message if the api request fails */}
 
                     {error && (
                         <p className="witness-error">{error}</p>
                     )}
 
+                    {/* using my reusable card component to display each witness */}
+
                     <div className="witness-grid">
-
                         {witnesses.map((witness, index) => (
-
                             <Card
                                 key={witness.login.uuid}
                                 className="witness-card"
                             >
+
+                                {/* profile image retrieved from the api */}
 
                                 <img
                                     src={witness.picture.medium}
@@ -390,12 +414,16 @@ function CaseContent({ selectedCase }) {
 
                                 <div className="witness-details">
 
+                                    {/* displays the witnesses name and assigned role */}
+
                                     <h3>
                                         {witness.name.first}{' '}
                                         {witness.name.last}
                                     </h3>
 
                                     <p>{witnessRoles[index]}</p>
+
+                                    {/* opens the witness profile and retrieves their fictional statement and notes */}
 
                                     <button
                                         type="button"
@@ -410,19 +438,15 @@ function CaseContent({ selectedCase }) {
                                     >
                                         View Profile →
                                     </button>
-
                                 </div>
-
                             </Card>
-
                         ))}
-
                     </div>
-
                 </section>
-
             </article>
 
+            {/* displays my witness profile modal when the user clicks view profile */}
+            {/* allows users to review statements and investigator notes without leaving the page */}
 
             {selectedWitness && (
                 <WitnessProfile
@@ -433,8 +457,6 @@ function CaseContent({ selectedCase }) {
                     onClose={() => setSelectedWitness(null)}
                 />
             )}
-
-
         </main>
     );
 }

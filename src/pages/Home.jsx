@@ -6,8 +6,10 @@ function Home() {
     return (
         <main className="home-page">
 
+            {/* hero section with a button that takes the user to all cases */}
+
             <section className="hero">
-                <section className="container hero-content">
+                <div className="container hero-content">
 
                     <span className="hero-tag">
                         Interactive Investigation Platform
@@ -27,10 +29,12 @@ function Home() {
                         Explore Cases
                     </Link>
 
-                </section>
+                </div>
             </section>
 
-            <section className="container home-content">
+            <div className="container home-content">
+
+                {/* featured cases displayed on the home page */}
 
                 <section className="featured-investigations">
 
@@ -39,7 +43,9 @@ function Home() {
                         <Link to="/cases">View All →</Link>
                     </header>
 
-                    <section className="featured-grid">
+                    <div className="featured-grid">
+
+                        {/* using my reusable card component for each case */}
 
                         <Card className="featured-card">
                             <span className="case-status">Unsolved</span>
@@ -71,13 +77,15 @@ function Home() {
                             </Link>
                         </Card>
 
-                    </section>
+                    </div>
 
                 </section>
 
+                {/* community banner, users can access their profile from here */}
+
                 <section className="community-banner">
 
-                    <section className="community-content">
+                    <div className="community-content">
 
                         <h2>
                             Become a Part <br />
@@ -93,11 +101,13 @@ function Home() {
                             Join The Community <span>→</span>
                         </Link>
 
-                    </section>
+                    </div>
 
-                    <section className="community-stats">
+                    {/* placeholder stats from my original prototype */}
 
-                        <section className="community-stat">
+                    <div className="community-stats">
+
+                        <div className="community-stat">
 
                             <svg
                                 className="community-icon"
@@ -105,6 +115,7 @@ function Home() {
                                 fill="none"
                                 stroke="currentColor"
                                 strokeWidth="2.5"
+                                aria-hidden="true"
                             >
                                 <circle cx="10" cy="10" r="7" />
                                 <path d="m15 15 7 7" />
@@ -113,9 +124,9 @@ function Home() {
                             <h3>125+</h3>
                             <p>Active Cases</p>
 
-                        </section>
+                        </div>
 
-                        <section className="community-stat">
+                        <div className="community-stat">
 
                             <svg
                                 className="community-icon"
@@ -123,9 +134,15 @@ function Home() {
                                 fill="none"
                                 stroke="currentColor"
                                 strokeWidth="2"
+                                aria-hidden="true"
                             >
                                 <circle cx="12" cy="12" r="10" />
-                                <circle cx="12" cy="9" r="3" fill="currentColor" />
+                                <circle
+                                    cx="12"
+                                    cy="9"
+                                    r="3"
+                                    fill="currentColor"
+                                />
                                 <path
                                     d="M5 19c0-7 14-7 14 0"
                                     fill="currentColor"
@@ -135,15 +152,17 @@ function Home() {
                             <h3>44k+</h3>
                             <p>Investigators</p>
 
-                        </section>
+                        </div>
 
-                    </section>
+                    </div>
 
                 </section>
 
+                {/* bottom half of the home page */}
 
+                <div className="home-bottom">
 
-                <section className="home-bottom">
+                    {/* recently added cases */}
 
                     <section className="recently-added">
 
@@ -151,6 +170,8 @@ function Home() {
                             <h2>Recently Added</h2>
                             <Link to="/cases">View All →</Link>
                         </header>
+
+                        {/* each case links to its own case details page */}
 
                         <div className="recent-cases">
 
@@ -185,18 +206,26 @@ function Home() {
 
                     </section>
 
+                    {/* quick links so users can easily access other pages */}
+
                     <section className="quick-links">
 
                         <h2>Quick Links</h2>
 
-                        <section className="quick-links-grid">
+                        <div className="quick-links-grid">
 
                             <Link to="/profile" className="quick-link">
-                                <span className="quick-link-icon">⚙</span>
+                                <span
+                                    className="quick-link-icon"
+                                    aria-hidden="true"
+                                >
+                                    ⚙
+                                </span>
                                 Settings
                             </Link>
 
                             <Link to="/cases" className="quick-link">
+
                                 <svg
                                     className="quick-link-icon"
                                     viewBox="0 0 24 24"
@@ -208,23 +237,30 @@ function Home() {
                                     <circle cx="10" cy="10" r="7" />
                                     <path d="m15 15 7 7" />
                                 </svg>
+
                                 Cases
+
                             </Link>
 
                             <Link to="/about" className="quick-link">
-                                <span className="quick-link-icon">?</span>
+                                <span
+                                    className="quick-link-icon"
+                                    aria-hidden="true"
+                                >
+                                    ?
+                                </span>
                                 Help / FAQs
                             </Link>
 
-                        </section>
+                        </div>
 
                     </section>
 
-                </section>
+                </div>
 
-            </section>
+            </div>
 
-        </main >
+        </main>
     );
 }
 

@@ -1,10 +1,10 @@
-/* HOME PAGE */
+/* home page */
 
 .home-page {
     padding-bottom: 24px;
 }
 
-/* HERO SECTION */
+/* hero section and background image */
 
 .home-page .hero {
     position: relative;
@@ -12,12 +12,15 @@
     align-items: center;
     min-height: 460px;
     background-color: #101923;
-    background-image: linear-gradient(90deg,
-            rgba(10, 13, 20, 0.98),
-            rgba(10, 20, 32, 0.65),
-            rgba(15, 35, 48, 0.25));
+    background-image:
+        linear-gradient(90deg,
+            rgba(10, 13, 20, 0.95),
+            rgba(10, 13, 20, 0.55),
+            rgba(10, 13, 20, 0.10)),
+        url('../assets/Hero.webp');
     background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
     border-bottom: 1px solid var(--border);
 }
 
@@ -44,6 +47,8 @@
     margin: 24px 0 16px;
 }
 
+/* changes the color of part of the heading */
+
 .hero-content h1 span {
     color: var(--primary);
 }
@@ -55,8 +60,9 @@
     margin-bottom: 28px;
 }
 
-.explore-cases-button,
-.join-community-button {
+/* explore cases button */
+
+.explore-cases-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -76,7 +82,7 @@
     transform: translateY(-2px);
 }
 
-/* HOME CONTENT */
+/* content below the hero */
 
 .home-content {
     padding-top: 36px;
@@ -109,7 +115,7 @@
     text-decoration: underline;
 }
 
-/* FEATURED INVESTIGATIONS */
+/* featured investigations */
 
 .featured-grid {
     display: grid;
@@ -129,6 +135,7 @@
     background-color: var(--surface);
     background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
     overflow: hidden;
     transition: transform 0.25s, border-color 0.25s;
 }
@@ -157,6 +164,28 @@
     font-weight: 600;
 }
 
+/* background images for each featured case */
+
+.featured-card:nth-child(1) {
+    background-image:
+        linear-gradient(to top, #10121C, transparent),
+        url('../assets/Disapperance.jpg');
+}
+
+.featured-card:nth-child(2) {
+    background-image:
+        linear-gradient(to top, #10121C, transparent),
+        url('../assets/LastCall.png');
+}
+
+.featured-card:nth-child(3) {
+    background-image:
+        linear-gradient(to top, #10121C, transparent),
+        url('../assets/Witness.jpeg');
+}
+
+/* different colors depending on the case status */
+
 .featured-card .case-status {
     position: absolute;
     top: 16px;
@@ -179,304 +208,7 @@
     color: #D4E3FF;
 }
 
-/* COMMUNITY BANNER */
-
-.community-banner {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    align-items: center;
-    gap: 32px;
-    margin: 40px 0;
-    padding: 40px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: linear-gradient(110deg,
-            #1B2031,
-            #242C38,
-            #17202A);
-}
-
-.community-content h2 {
-    max-width: 400px;
-    margin: 0 0 12px;
-    font-size: 30px;
-    line-height: 1.2;
-}
-
-.community-content p {
-    color: var(--text-secondary);
-    margin: 0 0 20px;
-}
-
-.community-stats {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.community-stat {
-    text-align: center;
-    padding: 16px;
-}
-
-.community-stat h3 {
-    font-size: 38px;
-    color: var(--primary);
-    margin: 0;
-}
-
-.community-stat p {
-    font-size: 13px;
-    color: var(--text-secondary);
-    margin: 4px 0;
-}
-
-/* RECENTLY ADDED AND QUICK LINKS */
-
-.home-bottom {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 40px;
-    margin-bottom: 24px;
-}
-
-.recent-cases {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.recent-case {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 4px 16px;
-    padding: 18px;
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--text-primary);
-    text-decoration: none;
-    transition: background-color 0.2s;
-}
-
-.recent-case:hover {
-    background-color: var(--surface-hover);
-}
-
-.recent-case h3 {
-    font-size: 15px;
-    margin: 0;
-}
-
-.recent-case p {
-    grid-column: 1;
-    font-size: 12px;
-    color: var(--text-secondary);
-    margin: 0;
-}
-
-.recent-case span {
-    grid-column: 2;
-    grid-row: 1 / 3;
-    align-self: center;
-    font-size: 11px;
-    color: var(--text-secondary);
-}
-
-.quick-links-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-top: 20px;
-}
-
-.quick-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 58px;
-    padding: 16px;
-    border: 1px solid var(--primary);
-    border-radius: 10px;
-    background-color: var(--surface);
-    color: var(--text-primary);
-    text-decoration: none;
-    font-size: 14px;
-    transition: background-color 0.2s;
-}
-
-.quick-link:hover {
-    background-color: var(--surface-hover);
-}
-
-/* RESPONSIVE STYLING */
-
-@media (max-width: 900px) {
-    .featured-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .community-banner,
-    .home-bottom {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 600px) {
-    .home-page .hero {
-        min-height: 380px;
-    }
-
-    .featured-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .featured-card {
-        min-height: 220px;
-    }
-
-    .community-banner {
-        padding: 24px;
-    }
-
-    .community-content h2 {
-        font-size: 24px;
-    }
-
-    .community-stat {
-        padding: 8px;
-    }
-
-    .community-stat h3 {
-        font-size: 28px;
-    }
-
-    .home-bottom {
-        gap: 28px;
-    }
-}
-
-/* FEATURED INVESTIGATION IMAGES */
-
-.featured-card:nth-child(1) {
-    background-image:
-        linear-gradient(to top,
-            rgba(10, 12, 20, 0.98),
-            rgba(10, 12, 20, 0.45),
-            rgba(10, 12, 20, 0.10)),
-        url('../assets/Disapperance.jpg');
-}
-
-.featured-card:nth-child(2) {
-    background-image:
-        linear-gradient(to top,
-            rgba(10, 12, 20, 0.98),
-            rgba(10, 12, 20, 0.45),
-            rgba(10, 12, 20, 0.10)),
-        url('../assets/LastCall.png');
-}
-
-.featured-card:nth-child(3) {
-    background-image:
-        linear-gradient(to top,
-            rgba(10, 12, 20, 0.98),
-            rgba(10, 12, 20, 0.45),
-            rgba(10, 12, 20, 0.10)),
-        url('../assets/Witness.jpeg');
-}
-
-.featured-card {
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-
-/* HERO BACKGROUND */
-
-.home-page .hero {
-    background-image:
-        linear-gradient(90deg,
-            rgba(10, 13, 20, 0.95),
-            rgba(10, 13, 20, 0.55),
-            rgba(10, 13, 20, 0.10)),
-        url('../assets/Hero.webp');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-
-/* FEATURED INVESTIGATION IMAGES */
-
-.featured-card:nth-child(1) {
-    background-image:
-        linear-gradient(to top, #10121C, transparent),
-        url('../assets/Disapperance.jpg');
-}
-
-.featured-card:nth-child(2) {
-    background-image:
-        linear-gradient(to top, #10121C, transparent),
-        url('../assets/LastCall.png');
-}
-
-.featured-card:nth-child(3) {
-    background-image:
-        linear-gradient(to top, #10121C, transparent),
-        url('../assets/Witness.jpeg');
-}
-
-.featured-card {
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-
-/* COMMUNITY BANNER BACKGROUND */
-
-.community-banner {
-    background-image:
-        linear-gradient(90deg,
-            rgba(15, 19, 30, 0.95),
-            rgba(15, 19, 30, 0.65)),
-        url('../assets/BecomePartOfTheInvestigation.jpg');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-
-/* RECENTLY ADDED CASE IMAGES */
-
-.recent-case {
-    position: relative;
-    padding-left: 100px;
-    min-height: 88px;
-}
-
-.recent-case::before {
-    content: '';
-    position: absolute;
-    left: 12px;
-    top: 12px;
-    bottom: 12px;
-    width: 72px;
-    border-radius: 6px;
-    background-size: cover;
-    background-position: center;
-}
-
-.recent-case:nth-child(1)::before {
-    background-image: url('../assets/MissingBarista.jpeg');
-}
-
-.recent-case:nth-child(2)::before {
-    background-image: url('../assets/MysteryAtCedarwood.jpeg');
-}
-
-.recent-case:nth-child(3)::before {
-    background-image: url('../assets/RuthlessFire.jpeg');
-}
-
-/* COMMUNITY BANNER */
+/* become a part of the investigation banner */
 
 .community-banner {
     display: grid;
@@ -489,14 +221,12 @@
     border: none;
     border-radius: 12px;
     overflow: hidden;
-
     background-image:
         linear-gradient(90deg,
             rgba(12, 13, 18, 0.90) 0%,
             rgba(12, 13, 18, 0.55) 45%,
             rgba(12, 13, 18, 0.20) 100%),
         url('../assets/BecomePartOfTheInvestigation.jpg');
-
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -508,6 +238,7 @@
 }
 
 .community-content h2 {
+    max-width: 400px;
     font-size: 36px;
     font-weight: 600;
     line-height: 1.2;
@@ -520,6 +251,8 @@
     color: #E5E5E5;
     margin: 0 0 16px;
 }
+
+/* join community button */
 
 .join-community-button {
     display: flex;
@@ -535,12 +268,15 @@
     font-size: 11px;
     font-weight: 600;
     text-decoration: none;
+    transition: background-color 0.2s, transform 0.2s;
 }
 
 .join-community-button span {
     font-size: 22px;
     line-height: 1;
 }
+
+/* stats on the right side of the banner */
 
 .community-stats {
     display: grid;
@@ -580,7 +316,153 @@
     margin: 4px 0 0;
 }
 
-/* RESPONSIVE COMMUNITY BANNER */
+/* bottom section containing recent cases and quick links */
+
+.home-bottom {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    margin-bottom: 24px;
+}
+
+/* recently added cases */
+
+.recent-cases {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.recent-case {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 16px;
+    min-height: 88px;
+    padding: 18px 18px 18px 100px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.recent-case:hover {
+    background-color: var(--surface-hover);
+}
+
+.recent-case h3 {
+    font-size: 15px;
+    margin: 0;
+}
+
+.recent-case p {
+    grid-column: 1;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.recent-case span {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+/* adds a thumbnail to each recently added case */
+
+.recent-case::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    bottom: 12px;
+    width: 72px;
+    border-radius: 6px;
+    background-size: cover;
+    background-position: center;
+}
+
+.recent-case:nth-child(1)::before {
+    background-image: url('../assets/MissingBarista.jpeg');
+}
+
+.recent-case:nth-child(2)::before {
+    background-image: url('../assets/MysteryAtCedarwood.jpeg');
+}
+
+.recent-case:nth-child(3)::before {
+    background-image: url('../assets/RuthlessFire.jpeg');
+}
+
+/* quick links section */
+
+.quick-links h2 {
+    margin: 0 0 20px;
+}
+
+.quick-links-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 0;
+}
+
+.quick-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 72px;
+    padding: 20px;
+    background-color: #181B2B;
+    border: 1px solid #ACC6FF;
+    border-radius: 14px;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.quick-link-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    font-size: 26px;
+    color: #ACC6FF;
+    line-height: 1;
+}
+
+.quick-link:hover {
+    background-color: #23283D;
+    box-shadow: 0 0 0 2px #168BD2;
+}
+
+.quick-link:focus-visible {
+    outline: 2px solid #168BD2;
+    outline-offset: 2px;
+}
+
+/* adjusts the layout for smaller screens */
+
+@media (max-width: 900px) {
+    .featured-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-bottom {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* tablet styling */
 
 @media (max-width: 768px) {
     .community-banner {
@@ -611,58 +493,39 @@
     }
 }
 
-/* QUICK LINKS SECTION */
+/* mobile styling */
 
-.quick-links h2 {
-    font-size: 16px;
-    font-weight: 600;
-    text-transform: uppercase;
-    margin: 0 0 20px;
+@media (max-width: 600px) {
+    .home-page .hero {
+        min-height: 380px;
+    }
+
+    .featured-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-card {
+        min-height: 220px;
+    }
+
+    .home-bottom {
+        gap: 28px;
+    }
 }
 
-.quick-links-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    margin-top: 0;
-}
+/* removes animations if the user prefers reduced motion */
 
-.quick-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    width: 100%;
-    min-height: 72px;
-    padding: 20px;
-    background-color: #181B2B;
-    border: 1px solid #ACC6FF;
-    border-radius: 14px;
-    color: white;
-    font-size: 18px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background-color 0.2s,
-        box-shadow 0.2s;
-}
+@media (prefers-reduced-motion: reduce) {
 
-.quick-link-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    font-size: 26px;
-    color: #ACC6FF;
-    line-height: 1;
-}
+    .home-page *,
+    .home-page *::before,
+    .home-page *::after {
+        transition: none;
+    }
 
-.quick-link:hover {
-    background-color: #23283D;
-    box-shadow: 0 0 0 2px #168BD2;
-}
-
-.quick-link:focus-visible {
-    outline: 2px solid #168BD2;
-    outline-offset: 2px;
+    .featured-card:hover,
+    .explore-cases-button:hover,
+    .join-community-button:hover {
+        transform: none;
+    }
 }

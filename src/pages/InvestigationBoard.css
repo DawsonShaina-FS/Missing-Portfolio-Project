@@ -1,0 +1,561 @@
+/* investigation board page */
+
+.investigation-board-page {
+    padding-top: 32px;
+    padding-bottom: 40px;
+}
+
+/* breadcrumb at the top of the page */
+
+.investigation-board-page .breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.investigation-board-page .breadcrumb a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.investigation-board-page .breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+/* page heading and description */
+
+.investigation-header {
+    margin-bottom: 24px;
+}
+
+.investigation-header h1 {
+    font-size: 32px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin: 0 0 6px;
+}
+
+.investigation-header p {
+    font-size: 14px;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+/* separates the timeline from the investigation board */
+
+.investigation-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: start;
+    gap: 40px;
+}
+
+.investigation-sidebar,
+.investigation-workspace {
+    min-width: 0;
+}
+
+/* timeline on the left side of the page */
+
+.timeline-card {
+    background-color: var(--navigation);
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.timeline-card h2 {
+    font-size: 18px;
+    font-weight: 500;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 16px;
+    margin: 0 0 24px;
+}
+
+/* styling for each event on the timeline */
+
+.timeline-item {
+    position: relative;
+    border-left: 2px solid var(--primary);
+    padding: 0 0 36px 28px;
+    margin-left: 8px;
+}
+
+/* adds the blue circles to the timeline */
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -10px;
+    width: 18px;
+    height: 18px;
+    background-color: var(--primary);
+    border-radius: 50%;
+}
+
+/* removes the line after the last event */
+
+.timeline-item:last-child {
+    border-left-color: transparent;
+    padding-bottom: 12px;
+}
+
+.timeline-item h3 {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0 0 6px;
+}
+
+.timeline-item p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+/* evidence locker button underneath the timeline */
+
+.evidence-locker-card {
+    margin: 24px 24px 0;
+    text-align: center;
+}
+
+.evidence-locker-card a {
+    display: block;
+    padding: 10px 20px;
+    background-color: var(--navigation);
+    color: white;
+    border: 1px solid var(--primary);
+    border-radius: 30px;
+    font-size: 13px;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.evidence-locker-card a:hover {
+    background-color: var(--primary);
+    color: #111216;
+}
+
+/* main evidence board where users can connect clues */
+
+.evidence-board {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+}
+
+.investigation-board-page .flow-board {
+    width: 100%;
+    height: 440px;
+    background-color: #111216;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.investigation-board-page .react-flow {
+    background-color: transparent;
+}
+
+/* styling for the draggable evidence nodes */
+
+.investigation-node {
+    position: relative;
+    width: 120px;
+    height: 145px;
+    background-color: var(--surface);
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    box-shadow:
+        0 0 8px rgba(172, 198, 255, 0.8),
+        0 0 24px rgba(172, 198, 255, 0.35);
+    cursor: grab;
+    transition: box-shadow 0.2s;
+}
+
+/* makes the main subject larger than the other evidence */
+
+.investigation-node.subject-node {
+    width: 210px;
+    height: 245px;
+}
+
+/* makes the images fit inside each node */
+
+.investigation-node img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+/* increases the glow when hovering over or selecting evidence */
+
+.investigation-node:hover,
+.investigation-node.selected-node {
+    box-shadow:
+        0 0 12px rgba(172, 198, 255, 1),
+        0 0 30px rgba(172, 198, 255, 0.6);
+}
+
+.investigation-node:active {
+    cursor: grabbing;
+}
+
+/* labels displayed at the bottom of each evidence image */
+
+.node-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 8px;
+    background-color: rgba(17, 18, 22, 0.85);
+    color: white;
+    border-radius: 0 0 10px 10px;
+    font-size: 11px;
+    font-weight: 500;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.subject-node .node-label {
+    font-size: 14px;
+}
+
+/* placeholder for evidence that doesnt have an image */
+
+.node-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: var(--primary);
+    font-size: 48px;
+    background-color: var(--surface);
+    border-radius: 10px;
+}
+
+/* react flow handles used to connect the evidence */
+
+.investigation-node .react-flow__handle {
+    width: 10px;
+    height: 10px;
+    background-color: var(--primary);
+    border: 1px solid white;
+}
+
+.investigation-node .react-flow__handle:hover {
+    background-color: white;
+}
+
+/* lines connecting the evidence on the board */
+
+.investigation-board-page .react-flow__edge-path,
+.investigation-board-page .react-flow__connection-path {
+    stroke: var(--primary);
+    stroke-width: 2;
+}
+
+/* changes the color of the line when selected */
+
+.investigation-board-page .react-flow__edge.selected .react-flow__edge-path {
+    stroke: white;
+    stroke-width: 3;
+}
+
+/* styling the react flow controls to match my design */
+
+.investigation-board-page .react-flow__controls {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+.investigation-board-page .react-flow__controls-button {
+    background-color: var(--surface);
+    color: var(--primary);
+    border-bottom: 1px solid var(--border);
+}
+
+.investigation-board-page .react-flow__controls-button svg {
+    fill: currentColor;
+}
+
+.investigation-board-page .react-flow__controls-button:hover {
+    background-color: #343D59;
+}
+
+/* buttons for clearing connections and resetting the board */
+
+.board-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 12px 0 24px;
+}
+
+.investigation-board-page .clear-connections-button,
+.investigation-board-page .reset-board-button {
+    padding: 8px 16px;
+    background-color: var(--navigation);
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: 30px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.investigation-board-page .clear-connections-button:hover,
+.investigation-board-page .reset-board-button:hover {
+    background-color: var(--primary);
+    color: #111216;
+}
+
+/* section where users can submit their theory */
+
+.your-theory {
+    background-color: var(--navigation);
+    padding: 24px;
+    border-radius: 14px;
+}
+
+.your-theory h2 {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0 0 10px;
+}
+
+.your-theory p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin: 0 0 12px;
+}
+
+/* text area for the users theory */
+
+.your-theory textarea {
+    display: block;
+    width: 100%;
+    min-height: 75px;
+    padding: 14px;
+    margin: 16px 0;
+    background-color: transparent;
+    color: white;
+    border: 1px solid var(--primary);
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+.your-theory textarea::placeholder {
+    color: #81899E;
+}
+
+.your-theory textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 8px rgba(172, 198, 255, 0.2);
+}
+
+/* submit theory button */
+
+.submit-theory-button {
+    display: block;
+    margin-left: auto;
+    padding: 10px 24px;
+    background-color: var(--primary);
+    color: #111216;
+    border: none;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.submit-theory-button:hover {
+    background-color: #D0DFFF;
+    transform: translateY(-2px);
+}
+
+/* message displayed after submitting a theory */
+
+.investigation-board-page .theory-message {
+    margin: 16px 0 0;
+    color: var(--primary);
+    font-size: 13px;
+}
+
+/* displays the users previously submitted theory */
+
+.investigation-board-page .saved-theory {
+    margin-top: 24px;
+    padding: 24px;
+    background-color: var(--navigation);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.saved-theory h2 {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0 0 12px;
+}
+
+.saved-theory p {
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.investigation-board-page .theory-date {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.investigation-board-page .saved-theory-text {
+    padding: 16px;
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.saved-theory a {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--primary);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.saved-theory a:hover {
+    text-decoration: underline;
+}
+
+/* different colors depending on how accurate the theory is */
+
+.investigation-board-page .theory-result {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.investigation-board-page .theory-result.correct {
+    color: var(--success);
+}
+
+.investigation-board-page .theory-result.close {
+    color: var(--warning);
+}
+
+.investigation-board-page .theory-result.incorrect {
+    color: var(--danger);
+}
+
+/* adjusts the spacing for smaller desktop screens and tablets */
+
+@media (max-width: 1000px) {
+    .investigation-layout {
+        grid-template-columns: 230px minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .timeline-card {
+        padding: 18px;
+    }
+
+    .timeline-item {
+        padding-left: 22px;
+    }
+
+    .evidence-locker-card {
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
+
+/* stacks the timeline and investigation board on smaller screens */
+
+@media (max-width: 768px) {
+    .investigation-board-page {
+        padding-top: 24px;
+    }
+
+    .investigation-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .investigation-header h1 {
+        font-size: 26px;
+    }
+
+    .investigation-board-page .flow-board {
+        height: 400px;
+    }
+
+    .investigation-sidebar {
+        margin-bottom: 12px;
+    }
+
+    .timeline-item {
+        padding-bottom: 24px;
+    }
+}
+
+/* additional adjustments for mobile devices */
+
+@media (max-width: 480px) {
+    .investigation-header h1 {
+        font-size: 24px;
+    }
+
+    .investigation-board-page .flow-board {
+        height: 340px;
+    }
+
+    .your-theory {
+        padding: 18px;
+    }
+
+    .board-actions {
+        justify-content: center;
+    }
+
+    .submit-theory-button {
+        width: 100%;
+    }
+
+    .investigation-board-page .saved-theory {
+        padding: 18px;
+    }
+}
+
+/* removes animations for users who prefer reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .investigation-board-page *,
+    .investigation-board-page *::before,
+    .investigation-board-page *::after {
+        transition: none;
+    }
+
+    .investigation-board-page .submit-theory-button:hover {
+        transform: none;
+    }
+}
